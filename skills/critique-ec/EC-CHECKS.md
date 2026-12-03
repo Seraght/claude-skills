@@ -23,7 +23,7 @@ How a label is chosen:
 
 - When the documents are **silent** on an item, it is a Clarification. A defect the documents **show** is Required or Advice, as the table below says. The national guideline lets a committee ask the researcher either to add missing consent information or to justify leaving it out, and that provision is what makes silence a question rather than a fault.
 - An item that does not apply is recorded as N/A, never as a finding.
-- A document named in the submission but missing from what the reviewer received is a Clarification sent to the office, unless the missing document is the one an item needs (I1). Do not judge a protocol on pages you were not given.
+- **A missing document**, meaning one the submission names or the completeness checklist requires but the reviewer did not receive, is a Clarification sent to the office. Pages missing from a document that is present count the same way. Every check that needs the missing document is recorded as *cannot check*, naming the document, and is not judged on pages the reviewer never received. When the office confirms the researcher never submitted it, the Clarification becomes Required: submit it.
 
 The host gives each label its display text and its colour. The rendered label always carries its text, so it survives a black-and-white print.
 
@@ -59,7 +59,7 @@ Each check gives its default label for a minimal-risk survey under expedited rev
 | C1 | The inclusion and exclusion criteria are fair and follow from the question, not from convenience | Advice | A group is chosen for easy access in a way that shifts the burden onto it |
 | C2 | Vulnerability is identified by its kind (cognitive, institutional, deferential, medical, economic, social), not by labelling whole classes of people | Clarification if a possible vulnerability goes unaddressed | Once a vulnerability is confirmed, C3–C4 apply |
 | C3 | Including a vulnerable group is justified: the aims cannot be met without it, and without direct benefit the risk stays minimal or a minor increase over it | N/A for adults in no dependent relationship | A vulnerable group is included without justification |
-| C4 | Where the researcher teaches, grades, supervises or employs the participants, or peers recruit peers, safeguards exist: a neutral recruiter, responses the person with authority cannot trace, no link to grades or standing, timing free of pressure, and refusal stated to carry no penalty | **Required** if there are no safeguards, or if the person with authority can trace responses; Advice if the safeguards could be stronger | Stays Required at every risk level. This is the protection issue a minimal-risk student survey really carries (CIOMS 9, 15) |
+| C4 | Where someone on the research team holds authority over participants' grades, assessment, standing or employment (a **dependent relationship**), safeguards exist: a neutral recruiter, responses the person with authority cannot trace, no link to grades or standing, timing free of pressure, and refusal stated to carry no penalty. Peers recruiting peers is deference, not dependence, unless the activity is tied to a course or the recruiting peer holds a role over the others | **Required** if there are no safeguards, or if the person with authority can trace responses; Clarification if the safeguards are partial and whether responses can be traced is not stated; Advice if the safeguards could be stronger | Stays Required at every risk level. This is the protection issue a minimal-risk student survey really carries (CIOMS 9, 15) |
 | C5 | Minors have parental permission and age-appropriate assent | Required if either is missing | Minors usually move a study to full board |
 
 ### D. Recruitment
@@ -97,7 +97,7 @@ Each check gives its default label for a minimal-risk survey under expedited rev
 | F4 | The limits of confidentiality are disclosed (focus groups, small identifiable subgroups) | Advice | Focus groups on sensitive topics |
 | F5 | The online tool is set up for the privacy promised, for example an "anonymous" form that captures no email address | Required if the settings contradict the promise; Clarification if they are unknown | — |
 | F6 | Audio, video or photos are recorded only if they will be analysed, and are protected | Clarification | — |
-| F7 | Existing records or secondary data are used with the custodian's permission | Required if permission is missing | — |
+| F7 | Existing records or secondary data are used with the custodian's permission | Required if the records are used without permission; Clarification if permission is planned but not yet in hand | — |
 
 ### G. Compensation
 
@@ -118,7 +118,7 @@ Each check gives its default label for a minimal-risk survey under expedited rev
 
 | # | Check | Default | Raised to Required when |
 |---|---|---|---|
-| I1 | The final version of each instrument is attached | Required if an instrument is missing: without it, B2 and F1 cannot be judged | — |
+| I1 | The final version of each instrument is attached | A missing instrument follows the missing-document rule. Without it, B2, F1 and I2 cannot be checked | — |
 | I2 | Every item serves an objective, and sensitive items are necessary | Advice; Required for a sensitive item with no stated purpose | — |
 | I3 | Validity and reliability are planned | Advice | — |
 | I4 | Permission is held for a copyrighted or adapted instrument | Clarification | — |
@@ -132,7 +132,7 @@ Each check gives its default label for a minimal-risk survey under expedited rev
 | J2 | The documents agree on numbers, procedures, duration, payment and population | Advice; Required where the disagreement would mislead participants | — |
 | J3 | Each document carries a version and a date | Advice | — |
 | J4 | For a student: the advisor has signed, and the proposal-exam result is attached | Clarification | — |
-| J5 | Data collection has not started (an EC does not approve retrospectively) | Required, after a Clarification confirms it | — |
+| J5 | Data collection has not started (an EC does not approve retrospectively) | Clarification when the documents suggest it has started, such as a background survey already run or a timeline that begins before submission. Required when the protocol reports data already collected as results of this study | — |
 
 ### General escalations
 
@@ -150,6 +150,7 @@ The host names its decision categories. Most committees use these four:
 |---|---|
 | None, or Advice only | **Approve**, with the advice attached and marked non-binding |
 | Required or Clarification findings that are specific, leave design, population and risk level unchanged, and can be checked against the reviewer's wording | **Approve after minor revision** |
+| The information sheet, consent form or an instrument was never read (*cannot check*), whatever the other labels | **Major revision, then return for review**: a minor revision is checked against the reviewer's wording, and an unread document has none. If the office supplies the document before the review is sent, run the checks it feeds and choose again |
 | Required findings that change design, population, consent approach or risk level; a Clarification whose answer could change the risk level; or so many Required findings that the original reviewers must judge the revision | **Major revision, then return for review** |
 | Risks unreasonable for any benefit, or a protocol no revision can make acceptable | **Disapprove**, with written reasons |
 
