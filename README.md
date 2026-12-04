@@ -30,6 +30,7 @@
 | [`adopt-pool/`](skills/adopt-pool/) | รับข้อสอบที่อาจารย์ท่านอื่นเขียนเข้าชุดสอบ — เก็บต้นฉบับไว้ไม่แตะ → blueprint จากน้ำหนัก CLO ก่อนวางข้อสอบลงช่อง → วางข้อลงช่องให้ผู้ใช้เลือก → เขียนข้อเติมช่องที่ว่าง → ปรับถ้อยคำตามแบบของคลังโดยไม่เปลี่ยนสิ่งที่วัด → ส่งวิพากษ์ใน session ใหม่ |
 | [`critique-mcq/`](skills/critique-mcq/) | วิพากษ์ข้อสอบปรนัยก่อนนำไปใช้ — วัดตัวเลือกก่อน แล้วรายงานทั้งรายข้อและทั้งฉบับ พร้อมฉบับแก้ รออนุมัติก่อนแตะไฟล์ — รับคำวิพากษ์จากผู้วิพากษ์ภายนอกเข้าตารางเดียวกันได้ |
 | [`critique-thesis/`](skills/critique-thesis/) | วิพากษ์ปริญญานิพนธ์หรือเค้าโครงก่อนสอบ หรือตรวจฉบับแก้หลังสอบ — อ่านเป็นข้อความทีละหน้า → คำนวณตัวเลขในเล่มซ้ำและตรวจอ้างอิงกับแหล่งจริง ทิ้งตารางหลักฐานไว้ → สรุปในแชทให้ผู้ใช้ตัดสินก่อน → เขียนเป็น Markdown แล้ว render เป็น Word — ไม่นำเล่มเข้าคลัง |
+| [`critique-ec/`](skills/critique-ec/) | ตรวจโครงร่างวิจัยในฐานะกรรมการจริยธรรมการวิจัย (EC/IRB) — ถอดเอกสารสแกนทีละหน้า → ตรวจความเสี่ยงและประเภทการพิจารณาก่อน → ตรวจครบทุกข้อ ทิ้งตารางหลักฐานไว้ → ให้ป้ายระดับตามความเสี่ยง (ต้องแก้ไข / ขอคำชี้แจง / ควรปรับปรุง) → สรุปในแชทให้ผู้ใช้ตัดสินก่อน → เขียนเป็น Markdown แล้ว render เป็น Word — ไม่นำเอกสารเข้าคลัง |
 | [`analyze-results/`](skills/analyze-results/) | วิเคราะห์ข้อสอบหลังสอบ — ผ่านด่านข้อมูลส่วนบุคคล → ความยาก → อำนาจจำแนก → ตัวลวง → ความเชื่อมั่น → ตีความตามขนาดกลุ่ม → เก็บสถิติเข้าคลังข้อสอบ |
 
 อีกห้าโฟลเดอร์ไม่ใช่ checklist แต่เป็น **reference skill** — ไม่มีขั้นตอนของตัวเอง มีไว้ให้ตัวอื่นเรียกด้วยชื่อ
@@ -81,7 +82,7 @@
 `init-brain` กับ `audit-brain` ต้องไปพร้อม `brain-anatomy` และ `grill-point` (องค์ประกอบที่ 12 ใช้รูปแบบ decision record ของมัน)
 `make-exam` กับ `make-practical` ต้องไปพร้อม `assessment-layout`, `item-defects`, `learning-outcomes`, `grill-point` และ `thai-office-files`
 `critique-mcq` ต้องไปพร้อม `assessment-layout`, `item-defects` และ `grill-point`
-`critique-thesis` ต้องไปพร้อม `grill-point` และ `thai-office-files`
+`critique-thesis` และ `critique-ec` ต้องไปพร้อม `grill-point` และ `thai-office-files`
 `adopt-pool` ต้องไปพร้อม `assessment-layout`, `item-defects`, `learning-outcomes` และ `grill-point`
 `analyze-results` ต้องไปพร้อม `assessment-layout`, `item-defects`, `learning-outcomes` และ `grill-point`
 `design-course` ต้องไปพร้อม `learning-outcomes` และ `grill-point`
