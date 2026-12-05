@@ -173,6 +173,8 @@ The reviewer's assessment holds these elements, in this order unless the host's 
 
 The forwarded part, 1–9, is written so that it reads correctly without the reviewer's name. Many committees forward comments blinded, so nothing in 1–9 points to who wrote them.
 
+**Citing pages.** The office and the researcher hold the submitted documents, so the forwarded part cites pages as they can find them: the document's code from its running header, then the page number printed on that document, as in "(AP 04-03-1 p. 16)" or "(AP 04-04.3-1 p. 3, item 14)". A document with no code is cited by its title; a document with no printed page number, by its title or item number alone. The packet's own page sequence, from the reviewer's scan or the file the reviewer received, stays in the transcript and the evidence table, where it locates text in the packet.
+
 ## The evidence table
 
-The evidence table has one row per check: the check, the document and page, what the documents show, and the verdict, which is *meets*, *finding* with its label, *N/A* with the reason, or *cannot check* with the missing document. It sits beside the review, so a check that did not run shows up as a missing row. A finding cites the page it is on. A finding of absence cites the documents and page range searched. The table names no person.
+The evidence table has one row per check: the check, the document and page, what the documents show, and the verdict, which is *meets*, *finding* with its label, *N/A* with the reason, or *cannot check* with the missing document. It sits beside the review, so a check that did not run shows up as a missing row. A finding cites the packet page it is on. A finding of absence cites the documents and packet page range searched. The table names no person.
