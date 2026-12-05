@@ -174,7 +174,7 @@ STATS_LITERALS = [r"Ebel", r"Kuder", r"Sijtsma", r"standard error of measurement
 # The markup Thai text needs in an Office file belongs to the thai-office-files
 # skill and nowhere else (ADR 0021). A checklist that copied the Word rule would
 # carry the half of it that was remembered.
-THAI_OFFICE_LITERALS = [r"compatibilityMode", r"thaiDistribute", r"<w:cs/>"]
+THAI_OFFICE_LITERALS = [r"compatibilityMode", r"thaiDistribute", r"<w:cs/>", r'<w:cs w:val="0"/>']
 
 # Instructions that are wrong on their own. Each pair is one field test: the first
 # phrase turned up without the second, and the run went wrong in exactly the way
