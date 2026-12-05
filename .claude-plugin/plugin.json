@@ -1,6 +1,6 @@
 {
   "name": "knowledge-keeper",
-  "version": "0.21.0",
+  "version": "0.21.1",
   "description": "Ordered process checklists for repeatable knowledge work — portable across projects, discovered at runtime. Scaffold a knowledge base or audit an existing one, import documents, open subjects, sync roll-ups, design a course from its learning outcomes, build written and practical exams against them, adopt items another teacher wrote, critique items before a paper is used, critique a student thesis before its exam, and review a research protocol for an ethics committee.",
   "author": {
     "name": "seraght",
