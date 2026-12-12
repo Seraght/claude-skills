@@ -68,7 +68,7 @@ RESUME_CLAUSE = "Where the folder this run writes into already holds this skill'
 # The outcome re-check and its verify wording (ADR 0030); the rule is below, after the resume rules.
 RECHECK_CLAUSE = "Where the run is resuming at a step later than step 3, the plan it shows lists step 3 as run again rather than ✓, and the run re-runs it before the step it resumes at, every time: it checks each outcome again against the documents on disk, never against a check table taken over from the course's outcomes file, and compares the result with the check table already in the exam set, where one exists. An outcome that still fails and that the grill log records the user as having acknowledged gets its row and its open item and no new question; one that newly fails, or whose wording has changed since the log, is put to the user. Where the user owns an outcome that fails and chooses to fix it, the steps from 4 on lose their ✓ and the work serving that outcome is revised; where the user keeps it, it is recorded as an open item, as on a first run."
 VERIFY_OUTCOMES = "every learning outcome has a row in the check table, written or re-checked by this run, and each that failed was raised with the user and recorded as an open item"
-RECHECKERS = {'make-exam', 'make-practical'}
+RECHECKERS = {'make-exam', 'make-practical', 'adopt-pool'}
 DELETE_CLAUSE = "Last, delete this skill's handoff from the run's folder, once anything still open in it is written into the run's own files: a handoff left behind makes the next run on this folder resume one that is finished."
 
 # Every skill with a grill point deletes the run's grill log in its last step (ADR 0028):
@@ -308,8 +308,8 @@ for p in DOCS:
         check(LOG_ONLY_DELETE_CLAUSE not in text,
               "%s: carries no grill log delete clause of its own" % os.path.relpath(p, ROOT))
 
-# The two exam skills re-check the outcomes on a resume and say where the check table lives
-# (ADR 0030). The re-check follows the resume clause in the discovery step, and the verify
+# The skills in RECHECKERS re-check the outcomes on a resume and say where the check table
+# lives (ADR 0030). The re-check follows the resume clause in the discovery step, and the verify
 # step names the table rather than a pass nobody can see. No other file carries either
 # wording, and the old verify wording, which asked for a tick with nothing behind it, is gone.
 OLD_VERIFY_OUTCOMES = "passed the step 3 checks"
