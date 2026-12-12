@@ -69,6 +69,19 @@ RESUME_CLAUSE = "Where the folder this run writes into already holds this skill'
 RECHECK_CLAUSE = "Where the run is resuming at a step later than step 3, the plan it shows lists step 3 as run again rather than ✓, and the run re-runs it before the step it resumes at, every time: it checks each outcome again against the documents on disk, never against a check table taken over from the course's outcomes file, and compares the result with the check table already in the exam set, where one exists. An outcome that still fails and that the grill log records the user as having acknowledged gets its row and its open item and no new question; one that newly fails, or whose wording has changed since the log, is put to the user. Where the user owns an outcome that fails and chooses to fix it, the steps from 4 on lose their ✓ and the work serving that outcome is revised; where the user keeps it, it is recorded as an open item, as on a first run."
 VERIFY_OUTCOMES = "every learning outcome has a row in the check table, written or re-checked by this run, and each that failed was raised with the user and recorded as an open item"
 RECHECKERS = {'make-exam', 'make-practical', 'adopt-pool'}
+# Step 3 of each RECHECKERS skill takes the user's acknowledgement of a failing outcome, so it is
+# the one writer of the grill log outside a grill; without that row RECHECK_CLAUSE keys on a log
+# entry nothing writes (ADR 0030). The blueprint step it hands to differs by skill, so the second
+# sentence is a template, filled with each skill's own step number.
+ACK_LOG_CLAUSE = ("Append each acknowledgement the user gives here to this skill's grill log, "
+                  "`GRILL-LOG-<skill>.md`, in the row shape the `grill-point` skill gives, creating the log "
+                  "in the run's folder where the run has none: the Ref names this step, the Decision quotes "
+                  "the outcome's full wording as the user acknowledged it and names the open item it is "
+                  "recorded as, and the user's words are the acknowledgement itself, so that a resumed run "
+                  "can tell an outcome it already put to the user from one whose wording has changed.")
+TABLE_ONLY_TEMPLATE = ("A blueprint that holds only this table shows that step 3 ran, not step %d: "
+                       "step %d's evidence is the line its grill writes.")
+TABLE_ONLY_STEP = {'adopt-pool': 4, 'make-exam': 5, 'make-practical': 5}
 DELETE_CLAUSE = "Last, delete this skill's handoff from the run's folder, once anything still open in it is written into the run's own files: a handoff left behind makes the next run on this folder resume one that is finished."
 
 # Every skill with a grill point deletes the run's grill log in its last step (ADR 0028):
@@ -325,9 +338,22 @@ for p in DOCS:
         m = re.search(VERIFY_STEP, text, re.M)
         check(bool(m) and VERIFY_OUTCOMES in m.group(0),
               "%s: the verify step confirms every outcome has a row in the check table" % rel)
+        # Both sentences sit in step 3, the clause first, and the template carries this skill's own
+        # blueprint step number.
+        step3 = re.search(r"^3\. [^\n]*", text, re.M)
+        table_only = TABLE_ONLY_TEMPLATE % ((TABLE_ONLY_STEP[name],) * 2)
+        check(bool(step3) and ACK_LOG_CLAUSE in step3.group(0),
+              "%s: step 3 appends each acknowledgement to the grill log" % rel)
+        check(bool(step3) and table_only in step3.group(0),
+              "%s: step 3 says a blueprint holding only the check table shows step 3 ran, not step %d"
+              % (rel, TABLE_ONLY_STEP[name]))
     else:
-        stray = [label for label, clause in (("re-check", RECHECK_CLAUSE), ("verify", VERIFY_OUTCOMES))
+        table_only_any = re.compile(re.escape(TABLE_ONLY_TEMPLATE).replace("%d", r"\d+"))
+        stray = [label for label, clause in (("re-check", RECHECK_CLAUSE), ("verify", VERIFY_OUTCOMES),
+                                             ("acknowledgement logging", ACK_LOG_CLAUSE))
                  if clause in text]
+        if table_only_any.search(text):
+            stray.append("blueprint-table-only")
         check(not stray, "%s: carries no outcome re-check wording%s"
               % (rel, (" [found %s]" % ", ".join(stray)) if stray else ""))
     check(OLD_VERIFY_OUTCOMES not in text,
