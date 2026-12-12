@@ -36,6 +36,14 @@ Issue #30 audited the three other resumable skills, `adopt-pool`, `design-course
 
 No other ADR is superseded or amended by this widening. ADRs 0004, 0007, 0008, 0012, and 0028 are the rules it applies; the rest do not touch resuming or the outcome check.
 
+## Step 3 writes the acknowledgement to the grill log (issue #32)
+
+The review of #30 found that the re-check clause keys on a grill-log entry nothing writes: step 3 takes the user's acknowledgement of a failing outcome, step 3 is not a grill point, and no step appended the acknowledgement, so each resume put every acknowledged outcome to the user again. Step 3 of `make-exam`, `make-practical` and `adopt-pool` now appends each acknowledgement to `GRILL-LOG-<skill>.md`, in the row shape `grill-point` gives, creating the log in the run's folder where the run has none. The Decision quotes the outcome's full wording as acknowledged, which is what lets a resume tell an unchanged outcome from one whose wording has changed. This is the one writer of the log outside a grill, and `grill-point` and `CONTEXT.md` say so.
+
+An acknowledgement is a user's answer, which the grill log holds ([ADR 0028](0028-a-settled-answer-is-written-down-before-the-next-draft.md)). The rejected option "record the check in the grill log" below concerned the check's pass or fail result, which has no answer behind it, and is unchanged: the check table still holds the result and the log only the user's answer. The log is deleted at the end of the run, so the acknowledgement serves the resume and not the finished set, where the open item remains. The same widening carries the sentence `adopt-pool` already had, that a blueprint holding only the check table shows step 3 ran, not the blueprint step, into `make-exam` and `make-practical`, where step 3 has written into `01-blueprint.md` since this ADR (`make-practical` names that file the alignment matrix, and its sentence says so); `check.py` pins both sentences in the three skills and keeps them out of every other skill.
+
+This amends ADR 0028, whose log is written only by `grill-point`, one row per step, round and question: step 3 is now a second writer, its row naming the step with no round, and it may be the one that creates the log.
+
 ## Considered Options
 
 - **Change the shared `RESUME_CLAUSE` for all five resumable skills** to "re-run the checks the finished steps carried": rejected for this issue. It would reach `adopt-pool`, `design-course`, and `critique-mcq` without a run seen to fail there, and it would need every step of each audited and resumed. Whether those skills have a check that leaves no file was audited in issue #30; the audit is above.
@@ -48,8 +56,8 @@ No other ADR is superseded or amended by this widening. ADRs 0004, 0007, 0008, 0
 
 ## Consequences
 
-- `make-exam`, `make-practical`, and `adopt-pool` step 3 name where the check table goes. Step 1 carries a re-check sentence after the shared resume clause, and the verify step confirms that "every learning outcome has a row in the check table, written or re-checked by this run". `_scripts/check.py` holds the re-check and verify wording identical in the three skills and absent from every other. The step 3 sentence that names the table is copied by hand and not enforced.
+- `make-exam`, `make-practical`, and `adopt-pool` step 3 name where the check table goes. Step 1 carries a re-check sentence after the shared resume clause, and the verify step confirms that "every learning outcome has a row in the check table, written or re-checked by this run". `_scripts/check.py` holds the re-check and verify wording identical in the three skills and absent from every other. The step 3 sentence that names the table is copied by hand and not enforced; the acknowledgement sentence issue #32 added, and the table-only sentence it carried from `adopt-pool` into the two exam skills, are.
 - `assessment-layout` says that the blueprint, of an adopted set as of a written one, and the alignment matrix hold the check table.
 - `RESUME_CLAUSE` stays identical across the five resumable skills. The re-check is a separate clause, so the shared one keeps its meaning.
 - Every resumed run spends one more pass over the outcomes, and may stop on an outcome that an earlier run let through. That stop is the point of the change.
-- This amends ADR 0020, whose resume marked finished steps ✓ from their files alone, and ADR 0015, whose consequences named only `design-course` as writing the table. It amends ADR 0022 where that ADR has `adopt-pool` place the pool against tags the user approves: the items file now carries them, and step 3 writes a check table.
+- This amends ADR 0020, whose resume marked finished steps ✓ from their files alone, and ADR 0015, whose consequences named only `design-course` as writing the table. It amends ADR 0022 where that ADR has `adopt-pool` place the pool against tags the user approves: the items file now carries them, and step 3 writes a check table. Issue #32 amends ADR 0028: step 3 writes the user's acknowledgements into the grill log, a writer outside `grill-point`.
