@@ -65,6 +65,10 @@ APPROVAL_EXCEPTION = (", except that an approval of items is asked in the approv
 
 HANDOFF_CLAUSE = "A run of this skill can outlast one session's context, so every step the plan marks 🛑 writes a handoff named for this skill, `HANDOFF-<skill>.md`, into the run's folder, once that folder exists, before it stops: the step to resume at and where inside it, the questions waiting on the user, what the run has learned that none of its files records, and the files to read first. A decision already written into a file is pointed to rather than copied, because two copies of one answer drift apart, and every answer a grill settled is already in this skill's grill log, `GRILL-LOG-<skill>.md`, where the run has one; a decision settled outside a grill and not yet written anywhere goes into the handoff, or it is lost with the session. The file is rewritten whole at each stop, and the stop ends with one line, in the user's language, saying that the session can be closed here and giving the line, naming the skill and the folder, that resumes the run in a new one. The last step deletes it."
 RESUME_CLAUSE = "Where the folder this run writes into already holds this skill's handoff, the run is resuming: read it before the run's other files, read first the files it lists, and take the step it names, checked against the files that exist, since a session can end between stops after its last handoff was written. Another skill's handoff in that folder belongs to that skill's run and is left as it is. Where that folder holds an unfinished run of this skill — one whose last step has not yet written into the folder — but no handoff, infer the step from the files that exist; a finished run's files are read as the steps below direct, not resumed. Where the step was inferred, or the handoff and the files disagree, say so in the line of what could not be found. Either way the plan marks the finished steps ✓. Then show the user the plan for this run"
+# The outcome re-check and its verify wording (ADR 0030); the rule is below, after the resume rules.
+RECHECK_CLAUSE = "Where the run is resuming at a step later than step 3, the plan it shows lists step 3 as run again rather than ✓, and the run re-runs it before the step it resumes at, every time: it checks each outcome again against the documents on disk, never against a check table taken over from the course's outcomes file, and compares the result with the check table already in the exam set, where one exists. An outcome that still fails and that the grill log records the user as having acknowledged gets its row and its open item and no new question; one that newly fails, or whose wording has changed since the log, is put to the user. Where the user owns an outcome that fails and chooses to fix it, the steps from 4 on lose their ✓ and the work serving that outcome is revised; where the user keeps it, it is recorded as an open item, as on a first run."
+VERIFY_OUTCOMES = "every learning outcome has a row in the check table, written or re-checked by this run, and each that failed was raised with the user and recorded as an open item"
+RECHECKERS = {'make-exam', 'make-practical'}
 DELETE_CLAUSE = "Last, delete this skill's handoff from the run's folder, once anything still open in it is written into the run's own files: a handoff left behind makes the next run on this folder resume one that is finished."
 
 # Every skill with a grill point deletes the run's grill log in its last step (ADR 0028):
@@ -303,6 +307,31 @@ for p in DOCS:
     else:
         check(LOG_ONLY_DELETE_CLAUSE not in text,
               "%s: carries no grill log delete clause of its own" % os.path.relpath(p, ROOT))
+
+# The two exam skills re-check the outcomes on a resume and say where the check table lives
+# (ADR 0030). The re-check follows the resume clause in the discovery step, and the verify
+# step names the table rather than a pass nobody can see. No other file carries either
+# wording, and the old verify wording, which asked for a tick with nothing behind it, is gone.
+OLD_VERIFY_OUTCOMES = "passed the step 3 checks"
+for p in DOCS:
+    name = os.path.basename(os.path.dirname(p))
+    rel = os.path.relpath(p, ROOT)
+    text = io.open(p, encoding='utf-8').read()
+    if name in RECHECKERS and os.path.basename(p) == 'SKILL.md':
+        check(re.search(r"^\d+\. \*\*Discover the project's conventions\*\*[^\n]*"
+                        + re.escape(RESUME_CLAUSE) + r"[^\n]*" + re.escape(RECHECK_CLAUSE), text, re.M)
+              is not None,
+              "%s: the outcome re-check follows the resume clause in the discovery step" % rel)
+        m = re.search(VERIFY_STEP, text, re.M)
+        check(bool(m) and VERIFY_OUTCOMES in m.group(0),
+              "%s: the verify step confirms every outcome has a row in the check table" % rel)
+    else:
+        stray = [label for label, clause in (("re-check", RECHECK_CLAUSE), ("verify", VERIFY_OUTCOMES))
+                 if clause in text]
+        check(not stray, "%s: carries no outcome re-check wording%s"
+              % (rel, (" [found %s]" % ", ".join(stray)) if stray else ""))
+    check(OLD_VERIFY_OUTCOMES not in text,
+          "%s: no verify wording that trusts step 3 without a check table" % rel)
 
 # The check a draft owes the grill log is stated once, in grill-point, and no caller carries
 # a copy (ADR 0028): every caller reaches grill-point by name, so the rule is in context.

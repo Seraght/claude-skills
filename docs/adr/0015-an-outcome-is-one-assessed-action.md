@@ -1,5 +1,7 @@
 # An outcome is one assessed action, and its check is a table
 
+> Amended in part by [ADR 0030](0030-a-resumed-run-re-checks-the-outcomes-it-builds-on.md): `make-exam` and `make-practical` also write the check table, into the blueprint and the alignment matrix.
+
 A course's outcomes were checked by `design-course` against `learning-outcomes` and passed with a paragraph of ticks. Three defects were in them. Two outcomes carried two verbs each — *converse and present*, *analyse and identify the main idea* — and one used *produce*, a Create verb, under a programme outcome the course only introduces. The host project's own rules would have caught all three: it holds one verb per outcome, and it holds that a course introducing an outcome should not write Evaluate or Create verbs for it. Nothing in the skills sent the agent to those rules, and nothing in the skills would have caught the defects without them.
 
 Three mechanisms produced this, and each has its own fix.
