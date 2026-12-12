@@ -79,9 +79,15 @@ ACK_LOG_CLAUSE = ("Append each acknowledgement the user gives here to this skill
                   "the outcome's full wording as the user acknowledged it and names the open item it is "
                   "recorded as, and the user's words are the acknowledgement itself, so that a resumed run "
                   "can tell an outcome it already put to the user from one whose wording has changed.")
-TABLE_ONLY_TEMPLATE = ("A blueprint that holds only this table shows that step 3 ran, not step %d: "
-                       "step %d's evidence is the line its grill writes.")
-TABLE_ONLY_STEP = {'adopt-pool': 4, 'make-exam': 5, 'make-practical': 5}
+TABLE_ONLY_TEMPLATE = ("%(doc)s that holds only this table shows that step 3 ran, not step %(step)d: "
+                       "step %(step)d's evidence is the line its grill writes.")
+# Each member names its own `01-blueprint.md` (glossary term) and the step that settles it.
+TABLE_ONLY_FILL = {'adopt-pool': {'doc': 'A blueprint', 'step': 4},
+                   'make-exam': {'doc': 'A blueprint', 'step': 5},
+                   'make-practical': {'doc': 'An alignment matrix', 'step': 5}}
+TABLE_ONLY_ANY = re.compile(re.escape(TABLE_ONLY_TEMPLATE)
+                            .replace(re.escape("%(doc)s"), "(?:A blueprint|An alignment matrix)")
+                            .replace(re.escape("%(step)d"), r"\d+"))
 DELETE_CLAUSE = "Last, delete this skill's handoff from the run's folder, once anything still open in it is written into the run's own files: a handoff left behind makes the next run on this folder resume one that is finished."
 
 # Every skill with a grill point deletes the run's grill log in its last step (ADR 0028):
@@ -338,22 +344,25 @@ for p in DOCS:
         m = re.search(VERIFY_STEP, text, re.M)
         check(bool(m) and VERIFY_OUTCOMES in m.group(0),
               "%s: the verify step confirms every outcome has a row in the check table" % rel)
-        # Both sentences sit in step 3, the clause first, and the template carries this skill's own
-        # blueprint step number.
+        # Both sentences sit in step 3, the acknowledgement clause first, and the table-only sentence
+        # names this skill's own blueprint document and the step that settles it.
         step3 = re.search(r"^3\. [^\n]*", text, re.M)
-        table_only = TABLE_ONLY_TEMPLATE % ((TABLE_ONLY_STEP[name],) * 2)
-        check(bool(step3) and ACK_LOG_CLAUSE in step3.group(0),
+        step3_text = step3.group(0) if step3 else ""
+        table_only = TABLE_ONLY_TEMPLATE % TABLE_ONLY_FILL[name]
+        check(ACK_LOG_CLAUSE in step3_text,
               "%s: step 3 appends each acknowledgement to the grill log" % rel)
-        check(bool(step3) and table_only in step3.group(0),
+        check(table_only in step3_text,
               "%s: step 3 says a blueprint holding only the check table shows step 3 ran, not step %d"
-              % (rel, TABLE_ONLY_STEP[name]))
+              % (rel, TABLE_ONLY_FILL[name]['step']))
+        check(ACK_LOG_CLAUSE not in step3_text or table_only not in step3_text
+              or step3_text.index(ACK_LOG_CLAUSE) < step3_text.index(table_only),
+              "%s: step 3 logs the acknowledgement before the table-only sentence" % rel)
     else:
-        table_only_any = re.compile(re.escape(TABLE_ONLY_TEMPLATE).replace("%d", r"\d+"))
         stray = [label for label, clause in (("re-check", RECHECK_CLAUSE), ("verify", VERIFY_OUTCOMES),
                                              ("acknowledgement logging", ACK_LOG_CLAUSE))
                  if clause in text]
-        if table_only_any.search(text):
-            stray.append("blueprint-table-only")
+        if TABLE_ONLY_ANY.search(text):
+            stray.append("table-only blueprint")
         check(not stray, "%s: carries no outcome re-check wording%s"
               % (rel, (" [found %s]" % ", ".join(stray)) if stray else ""))
     check(OLD_VERIFY_OUTCOMES not in text,
