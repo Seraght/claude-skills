@@ -509,8 +509,8 @@ print("\nREADME twins\n")
 twins = {}
 for fname in ("README.md", "README.th.md"):
     fpath = os.path.join(ROOT, fname)
-    check(os.path.exists(fpath), "%s exists" % fname)
     twins[fname] = io.open(fpath, encoding='utf-8').read() if os.path.exists(fpath) else ""
+    check(twins[fname].strip() != "", "%s exists and is not empty" % fname)
 if all(twins.values()):
     for fname, other in (("README.md", "README.th.md"), ("README.th.md", "README.md")):
         first = twins[fname].lstrip().split("\n", 1)[0]
@@ -519,9 +519,9 @@ if all(twins.values()):
     for fname, names in listed.items():
         check(names == NAMES, "%s links every skill and no other%s" % (fname, (
             " [missing %s; extra %s]" % (sorted(NAMES - names), sorted(names - NAMES))) if names != NAMES else ""))
-    blocks = {f: re.findall(r"^```[^\n]*\n.*?^```", t, re.M | re.S) for f, t in twins.items()}
+    blocks = {f: re.findall(r"^[ \t]*```[^\n]*\n.*?^[ \t]*```", t, re.M | re.S) for f, t in twins.items()}
     check(blocks["README.md"] == blocks["README.th.md"], "both READMEs carry identical code blocks")
-    levels = {f: sorted(re.findall(r"^(#+) ", re.sub(r"^```.*?^```", "", t, flags=re.M | re.S), re.M))
+    levels = {f: sorted(re.findall(r"^(#+) ", re.sub(r"^[ \t]*```.*?^[ \t]*```", "", t, flags=re.M | re.S), re.M))
               for f, t in twins.items()}
     check(levels["README.md"] == levels["README.th.md"], "both READMEs have the same headings at each level%s" % (
         "" if levels["README.md"] == levels["README.th.md"] else " [%s vs %s]" % (

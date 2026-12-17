@@ -24,8 +24,13 @@ beside it in [What travels together](#what-travels-together) too. No paths need 
 
 ## First run
 
-1. If your project has no knowledge base yet, run `init-brain` once. In Claude Code, type
-   `/knowledge-keeper:init-brain`. It interviews you, then writes `AGENTS.md`, indexes, templates and
+1. If your project has no knowledge base yet, run `init-brain` once. In Claude Code, type:
+
+   ```
+   /knowledge-keeper:init-brain
+   ```
+
+   It interviews you, then writes `AGENTS.md`, indexes, templates and
    a check script, the files every other skill reads when it runs.
 2. Already have one? Ask for a health check (*"health-check my vault"*); `audit-brain` scores it and
    fixes only what you decide.
@@ -86,8 +91,8 @@ knowledge lives in one place.
 | [`brain-anatomy`](skills/brain-anatomy/) | reference | The twelve components of a vault | `init-brain`, `audit-brain` |
 | [`assessment-layout`](skills/assessment-layout/) | reference | Where exam sets live, file numbering, blueprint and approval-table shapes | `make-exam`, `make-practical`, `critique-mcq`, `adopt-pool`, `analyze-results`, `init-brain` |
 | [`item-defects`](skills/item-defects/) | reference | Item defects by item format, each with its fix | `make-exam`, `make-practical`, `critique-mcq`, `analyze-results`, `adopt-pool` |
-| [`learning-outcomes`](skills/learning-outcomes/) | reference | What makes an outcome assessable; two-way alignment checks | `design-course`, `make-exam`, `make-practical`, `adopt-pool`, `assessment-layout` |
-| [`thai-office-files`](skills/thai-office-files/) | reference | What a Thai Word, PowerPoint or Excel file needs, and the rendered check | `make-exam`, `make-practical`, `critique-thesis`, `critique-ec`, any Thai Office file |
+| [`learning-outcomes`](skills/learning-outcomes/) | reference | What makes an outcome assessable; two-way alignment checks | `design-course`, `make-exam`, `make-practical`, `adopt-pool`, `assessment-layout`, `grill-point` |
+| [`thai-office-files`](skills/thai-office-files/) | reference | What a Thai Word, PowerPoint or Excel file needs, and the rendered check | `make-exam`, `make-practical`, `critique-thesis`, `critique-ec`, `assessment-layout`, any Thai Office file |
 | [`grill-point`](skills/grill-point/) | primitive | The question-round format and the decision record | every checklist |
 
 ## What travels together
@@ -126,8 +131,13 @@ If you are an agent asked to install or use these skills:
   which group a new skill belongs to
 - [`docs/adr/`](docs/adr/): why each decision was made
 - [`CONTEXT.md`](CONTEXT.md): the glossary
-- `python _scripts/check.py`: this repo's checks; every PR into `main` must pass them
 - [Issues](https://github.com/Seraght/claude-skills/issues): bugs and proposals
+
+This repo's checks; every PR into `main` must pass them:
+
+```
+python _scripts/check.py
+```
 
 This README and [`README.th.md`](README.th.md) change together in one PR. English is canonical
 ([ADR 0031](docs/adr/0031-the-manual-is-english-first-and-its-thai-twin-is-checked.md)).

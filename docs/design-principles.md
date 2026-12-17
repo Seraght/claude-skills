@@ -32,15 +32,15 @@ The pattern matters more than any one file.
    on its own. A skill may reach another only when the one reached is a **pure reference** (such as
    `brain-anatomy`) or a **primitive** (such as `grill-point`), which has no discovery or
    verification step of its own and hands control back when done. A reference may point at a shape
-   a primitive holds. It never reaches another checklist, which would tangle the two
+   a primitive holds. A skill never reaches another checklist, which would tangle the two
    ([ADR 0006](adr/0006-how-a-skill-is-reached-and-when-it-is-split.md),
    [ADR 0016](adr/0016-agreement-is-not-understanding.md)).
 3. **End with a conditional verification step.** If the project has a check script, run it;
    otherwise check against the list the skill gives. "Feeling done" is never the finishing criterion.
 4. **English is the default** for skill content. Thai triggers live in `description`, so the agent
    reaches the right skill when the user types Thai. Triggers are plain natural language and never
-   name a `/xxx` command, because some agents have no command system. A `description` runs to about
-   30 words, since it is loaded every turn whether or not the skill is used. Its job is to make the
+   name a `/xxx` command, because some agents have no command system. A `description` is kept to
+   about 30 words, since it is loaded every turn whether or not the skill is used. Its job is to make the
    agent *reach the right skill*, not to recount what the skill does; the body does that.
 5. **Two tiers of invocation.** A skill the user must reach by typing Thai is model-invoked. A skill
    that *creates* a whole structure, or one whose users already know when they want it, is

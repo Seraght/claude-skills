@@ -21,12 +21,17 @@
 
 **ใช้กับ agent ตัวอื่น หรืออยากได้ทีละตัว** ให้คัดลอกโฟลเดอร์ที่ต้องการจาก [`skills/`](skills/) ไปไว้ที่
 `<โปรเจกต์>/.claude/skills/<ชื่อ>/` (หรือที่ที่ agent ของคุณอ่าน skill) และคัดลอกทุกโฟลเดอร์ที่อยู่ในแถวเดียวกัน
-ในตาราง "ต้องพาอะไรไปด้วย" ด้านล่างไปด้วย ไม่ต้องแก้ path
+ในตาราง [ต้องพาอะไรไปด้วย](#ต้องพาอะไรไปด้วย) ด้านล่างไปด้วย ไม่ต้องแก้ path
 
 ## เริ่มใช้ครั้งแรก
 
-1. ถ้าโปรเจกต์ยังไม่มีคลังความรู้ ให้รัน `init-brain` หนึ่งครั้ง ใน Claude Code ให้พิมพ์
-   `/knowledge-keeper:init-brain` มันจะสัมภาษณ์คุณ แล้วเขียน `AGENTS.md`, index, templates และสคริปต์ตรวจ
+1. ถ้าโปรเจกต์ยังไม่มีคลังความรู้ ให้รัน `init-brain` หนึ่งครั้ง ใน Claude Code ให้พิมพ์:
+
+   ```
+   /knowledge-keeper:init-brain
+   ```
+
+   มันจะสัมภาษณ์คุณ แล้วเขียน `AGENTS.md`, index, templates และสคริปต์ตรวจ
    ซึ่งเป็นไฟล์ที่ skill ตัวอื่นทุกตัวไปอ่านตอนรัน
 2. ถ้ามีคลังอยู่แล้ว ให้ขอตรวจสุขภาพ (*"ตรวจสุขภาพคลัง"*) แล้ว `audit-brain` จะให้คะแนน และแก้เฉพาะจุดที่คุณตัดสินแล้ว
 3. หลังจากนั้นพิมพ์ขอได้ตามปกติ จะเป็นภาษาไทยหรืออังกฤษก็ได้ agent จะเลือก skill จาก description ของมันเอง
@@ -83,8 +88,8 @@
 | [`brain-anatomy`](skills/brain-anatomy/) | reference | 12 องค์ประกอบของคลัง | `init-brain`, `audit-brain` |
 | [`assessment-layout`](skills/assessment-layout/) | reference | ที่อยู่ของชุดสอบ ความหมายของเลขหน้าไฟล์ รูปร่างของ blueprint และตารางอนุมัติ | `make-exam`, `make-practical`, `critique-mcq`, `adopt-pool`, `analyze-results`, `init-brain` |
 | [`item-defects`](skills/item-defects/) | reference | ข้อบกพร่องของข้อสอบ แยกตามชนิดข้อสอบ พร้อมวิธีแก้ | `make-exam`, `make-practical`, `critique-mcq`, `analyze-results`, `adopt-pool` |
-| [`learning-outcomes`](skills/learning-outcomes/) | reference | อะไรทำให้ผลลัพธ์การเรียนรู้วัดได้ และการตรวจ alignment สองทิศทาง | `design-course`, `make-exam`, `make-practical`, `adopt-pool`, `assessment-layout` |
-| [`thai-office-files`](skills/thai-office-files/) | reference | สิ่งที่ไฟล์ Word, PowerPoint, Excel ภาษาไทยต้องมี และ rendered check | `make-exam`, `make-practical`, `critique-thesis`, `critique-ec` และงานใดก็ตามที่ส่งไฟล์ Office ภาษาไทย |
+| [`learning-outcomes`](skills/learning-outcomes/) | reference | อะไรทำให้ผลลัพธ์การเรียนรู้วัดได้ และการตรวจ alignment สองทิศทาง | `design-course`, `make-exam`, `make-practical`, `adopt-pool`, `assessment-layout`, `grill-point` |
+| [`thai-office-files`](skills/thai-office-files/) | reference | สิ่งที่ไฟล์ Word, PowerPoint, Excel ภาษาไทยต้องมี และ rendered check | `make-exam`, `make-practical`, `critique-thesis`, `critique-ec`, `assessment-layout` และงานใดก็ตามที่ส่งไฟล์ Office ภาษาไทย |
 | [`grill-point`](skills/grill-point/) | primitive | หน้าตาของรอบคำถาม และ decision record | ทุก checklist |
 
 ## ต้องพาอะไรไปด้วย
@@ -106,8 +111,8 @@
 
 ถ้าคุณเป็น agent ที่ได้รับคำสั่งให้ติดตั้งหรือใช้ skill ชุดนี้:
 
-1. ติดตั้งด้วยคำสั่งปลั๊กอินสองบรรทัดในหัวข้อ "ติดตั้ง" ถ้าไม่มีระบบปลั๊กอิน ให้คัดลอกโฟลเดอร์ skill
-   ที่ถูกขอ พร้อมทุกโฟลเดอร์ในแถวของมันในตาราง "ต้องพาอะไรไปด้วย" ห้ามแก้ path ในโฟลเดอร์
+1. ติดตั้งด้วยคำสั่งปลั๊กอินสองบรรทัดในหัวข้อ [ติดตั้ง](#ติดตั้ง) ถ้าไม่มีระบบปลั๊กอิน ให้คัดลอกโฟลเดอร์ skill
+   ที่ถูกขอ พร้อมทุกโฟลเดอร์ในแถวของมันในตาราง [ต้องพาอะไรไปด้วย](#ต้องพาอะไรไปด้วย) ห้ามแก้ path ในโฟลเดอร์
 2. README นี้เขียนให้คนอ่าน ไม่ใช่ไฟล์กติกา และไม่มี skill ตัวไหนถือมันเป็นกติกา
    ตอนรัน skill แต่ละตัวอ่าน `AGENTS.md` หรือ `CLAUDE.md` ของ host project แล้วถามผู้ใช้ในส่วนที่ขาด
    ([ADR 0005](docs/adr/0005-duplication-buys-portability.md))
@@ -120,8 +125,13 @@
 - [`docs/design-principles.md`](docs/design-principles.md): แพทเทิร์นที่ทุก skill ทำตาม และเกณฑ์ว่า skill ใหม่อยู่กลุ่มไหน
 - [`docs/adr/`](docs/adr/): เหตุผลของการตัดสินใจแต่ละครั้ง
 - [`CONTEXT.md`](CONTEXT.md): glossary
-- `python _scripts/check.py`: การตรวจของ repo นี้ ทุก PR ที่เข้า `main` ต้องผ่าน
 - [Issues](https://github.com/Seraght/claude-skills/issues): รายงานปัญหาและข้อเสนอ
+
+การตรวจของ repo นี้ ทุก PR ที่เข้า `main` ต้องผ่าน:
+
+```
+python _scripts/check.py
+```
 
 README นี้กับ [`README.md`](README.md) ต้องแก้คู่กันใน PR เดียว ฉบับอังกฤษเป็นต้นฉบับ
 ([ADR 0031](docs/adr/0031-the-manual-is-english-first-and-its-thai-twin-is-checked.md))

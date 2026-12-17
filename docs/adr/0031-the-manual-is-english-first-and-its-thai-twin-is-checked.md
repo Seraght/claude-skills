@@ -1,6 +1,6 @@
 # The manual is English first, and its Thai twin is checked
 
-The GitHub landing page was a Thai `README.md` doing two jobs at once. Its first half told a person how to install the skills and what each one does; its second half set out twelve design patterns, nearly every one citing an ADR, for whoever maintains the set. Everything else in the repo — the skills, the ADRs, `check.py` — was already English ([ADR 0001](0001-generalize-skills-for-portability.md)). A reader abroad met the one file they could not read first, and a reader of either language who only wanted to install had to get through the maintainers' half to find what travels with what.
+The GitHub landing page was a Thai `README.md` doing two jobs at once. Its first half told a person how to install the skills and what each one does; its second half set out twelve design patterns, nearly every one citing an ADR, for whoever maintains the set. The skills, the ADRs and `check.py` were already English ([ADR 0001](0001-generalize-skills-for-portability.md)). A reader abroad met the one file they could not read first, and a reader of either language who only wanted to install had to get through the maintainers' half to find what travels with what.
 
 We decided three things.
 
@@ -16,7 +16,7 @@ We decided three things.
 - **One file, English and Thai interleaved** — rejected: twice as long for every reader, an agent reads both languages to get one, and a paragraph that falls out of step sits beside its twin unnoticed.
 - **GitHub Wiki** — rejected: it bypasses PRs and `check.py`, and an agent that clones the repo does not receive it.
 - **GitHub Pages** — rejected: a build to maintain for a handful of pages.
-- **Thai canonical** — rejected: every other file is English, and the reader the change is for reads English.
+- **Thai canonical** — rejected: every other file but the glossary is English, and the reader the change is for reads English.
 - **An `llms.txt`** — rejected: no agent that installs these skills reads one, so it would be one more copy to keep in step. The README's agents section and tables serve that reader.
 - **No parity rule** — rejected: nothing would warn on the day a skill is added and only one README lists it ([ADR 0008](0008-a-check-that-leaves-no-evidence-did-not-run.md)).
 
