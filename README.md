@@ -1,166 +1,143 @@
+**English** · [ภาษาไทย](README.th.md)
+
 # claude-skills
 
-ชุด checklist ที่ agent เดินตามได้ สำหรับ **งานความรู้ที่ทำซ้ำเป็นรอบ** — งานที่ลำดับขั้นสลับไม่ได้,
-ข้ามขั้นแล้วพังแบบไม่ส่งเสียง, และจบลงด้วยเอกสารที่ต้องไปอยู่ถูกที่
-ทุกตัวอ่านกติกาของโปรเจกต์ปลายทางตอนรัน จึงย้ายไปวางที่ไหนก็ใช้ได้โดยไม่ต้องแก้ไฟล์
+Checklists an AI agent can follow for **recurring knowledge work**: work whose steps cannot be
+reordered, that fails silently when a step is skipped, and that ends in documents which must land in
+the right place. Every skill reads the rules of the project it runs in, so it works wherever you put
+it, without editing its files.
 
-## รายการ skill
+Distributed as the Claude Code plugin **`knowledge-keeper`**. MIT licensed.
 
-### งานกับคลังความรู้
+## Install
 
-ผลลัพธ์คือ *เนื้อหาในคลัง* — โครงสร้าง, digest, index, roll-up
-
-| skill | ทำอะไร |
-|---|---|
-| [`init-brain/`](skills/init-brain/) | สร้างคลังใหม่ — สัมภาษณ์เฉพาะส่วนที่ต่างกันในแต่ละคลัง แล้ว scaffold ทั้ง 12 องค์ประกอบ **(พิมพ์เรียกเองเท่านั้น)** |
-| [`audit-brain/`](skills/audit-brain/) | ตรวจสุขภาพคลังเดิมด้วยเกณฑ์ 12 องค์ประกอบ → ให้คะแนน → ซักผู้ใช้ทีละช่องว่าง → แก้เฉพาะที่ตัดสินแล้ว — ใช้เป็นทางอัปเดตคลังหลังอัปเดต skill ด้วย |
-| [`digest/`](skills/digest/) | นำเข้าเอกสารดิบจากโฟลเดอร์พักเข้าคลัง — อ่านเนื้อหาจริง, ผ่านด่านความเป็นส่วนตัว/ลิขสิทธิ์, เขียน digest, ลงทะเบียน |
-| [`new-subject/`](skills/new-subject/) | เปิดหัวข้อใหม่ในคลัง — skeleton, ย่อยเอกสารตั้งต้น, เขียนไฟล์ภาพรวม, ลงทะเบียนใน index |
-| [`update-portfolio/`](skills/update-portfolio/) | ซิงก์เอกสารสรุปที่คร่อมหลายแหล่ง — เทียบทีละหัวข้อกับต้นทาง + บันทึกประวัติการตัดสินใจ |
-
-### งานสอนและวัดผล
-
-ผลลัพธ์คือ *เอกสารที่คนอื่นเอาไปเรียนหรือใช้ประเมิน*
-
-| skill | ทำอะไร |
-|---|---|
-| [`design-course/`](skills/design-course/) | ออกแบบรายวิชาย้อนจากผลลัพธ์ — ตรวจว่าวิชาติดหนี้หลักสูตรข้อไหน → เขียน CLO → ตัดสินวิธีวัดของแต่ละข้อ → จึงค่อยวางตารางสอน |
-| [`make-exam/`](skills/make-exam/) | ออกข้อสอบตามลำดับที่ห้ามสลับ — ตรวจผลลัพธ์การเรียนรู้ก่อน → ซักผู้ใช้จนได้ blueprint → ร่างแนวคิดรายข้อให้ผู้ใช้เลือก → ชุดปรับจูน → เขียนทีละข้อตามงบรูปแบบ → วัดข้อบกพร่องเป็นตัวเลข → answer key → rubric → ส่งวิพากษ์ในบริบทใหม่ |
-| [`make-practical/`](skills/make-practical/) | ออกข้อสอบปฏิบัติ — ตาราง alignment ของภารกิจ → ภารกิจพร้อมเงื่อนไข → checklist หรือ rating scale → เกณฑ์ผ่าน → คู่มือผู้ตรวจ |
-| [`adopt-pool/`](skills/adopt-pool/) | รับข้อสอบที่อาจารย์ท่านอื่นเขียนเข้าชุดสอบ — เก็บต้นฉบับไว้ไม่แตะ → blueprint จากน้ำหนัก CLO ก่อนวางข้อสอบลงช่อง → วางข้อลงช่องให้ผู้ใช้เลือก → เขียนข้อเติมช่องที่ว่าง → ปรับถ้อยคำตามแบบของคลังโดยไม่เปลี่ยนสิ่งที่วัด → ส่งวิพากษ์ใน session ใหม่ |
-| [`critique-mcq/`](skills/critique-mcq/) | วิพากษ์ข้อสอบปรนัยก่อนนำไปใช้ — วัดตัวเลือกก่อน แล้วรายงานทั้งรายข้อและทั้งฉบับ พร้อมฉบับแก้ รออนุมัติก่อนแตะไฟล์ — รับคำวิพากษ์จากผู้วิพากษ์ภายนอกเข้าตารางเดียวกันได้ |
-| [`critique-thesis/`](skills/critique-thesis/) | วิพากษ์ปริญญานิพนธ์หรือเค้าโครงก่อนสอบ หรือตรวจฉบับแก้หลังสอบ — อ่านเป็นข้อความทีละหน้า → คำนวณตัวเลขในเล่มซ้ำและตรวจอ้างอิงกับแหล่งจริง ทิ้งตารางหลักฐานไว้ → สรุปในแชทให้ผู้ใช้ตัดสินก่อน → เขียนเป็น Markdown แล้ว render เป็น Word — ไม่นำเล่มเข้าคลัง |
-| [`critique-ec/`](skills/critique-ec/) | ตรวจโครงร่างวิจัยในฐานะกรรมการจริยธรรมการวิจัย (EC/IRB) — ถอดเอกสารสแกนทีละหน้า → ตรวจความเสี่ยงและประเภทการพิจารณาก่อน → ตรวจครบทุกข้อ ทิ้งตารางหลักฐานไว้ → ให้ป้ายระดับตามความเสี่ยง (ต้องแก้ไข / ขอคำชี้แจง / ควรปรับปรุง) → สรุปในแชทให้ผู้ใช้ตัดสินก่อน → เขียนเป็น Markdown แล้ว render เป็น Word — ไม่นำเอกสารเข้าคลัง |
-| [`analyze-results/`](skills/analyze-results/) | วิเคราะห์ข้อสอบหลังสอบ — ผ่านด่านข้อมูลส่วนบุคคล → ความยาก → อำนาจจำแนก → ตัวลวง → ความเชื่อมั่น → ตีความตามขนาดกลุ่ม → เก็บสถิติเข้าคลังข้อสอบ |
-
-อีกห้าโฟลเดอร์ไม่ใช่ checklist แต่เป็น **reference skill** — ไม่มีขั้นตอนของตัวเอง มีไว้ให้ตัวอื่นเรียกด้วยชื่อ
-เพื่อให้ความรู้ก้อนเดียวกันอยู่บ้านเดียว ไม่ต้องมีสำเนาที่ค่อย ๆ เพี้ยนออกจากกัน
-
-| reference skill | เก็บอะไร | ใครอ่าน |
-|---|---|---|
-| [`brain-anatomy/`](skills/brain-anatomy/) | นิยาม 12 องค์ประกอบของคลัง | `init-brain`, `audit-brain` |
-| [`assessment-layout/`](skills/assessment-layout/) | ที่อยู่ของชุดสอบ ความหมายของเลขหน้าไฟล์ รูปร่างของ blueprint และตารางอนุมัติข้อสอบ | `make-exam`, `critique-mcq`, `adopt-pool` |
-| [`item-defects/`](skills/item-defects/) | ข้อบกพร่องของข้อสอบ แยกไฟล์ตามชนิดข้อสอบ พร้อมวิธีแก้ของแต่ละข้อ | `make-exam`, `critique-mcq`, `analyze-results`, `adopt-pool` |
-| [`learning-outcomes/`](skills/learning-outcomes/) | อะไรทำให้ผลลัพธ์การเรียนรู้วัดได้ และตรวจ alignment สองทิศทางอย่างไร | `design-course`, `make-exam`, `adopt-pool` |
-| [`thai-office-files/`](skills/thai-office-files/) | สิ่งที่ไฟล์ Word, PowerPoint, Excel ที่มีข้อความภาษาไทยต้องมี แยกไฟล์ตามนามสกุล และ rendered check ที่ตัดสินว่าไฟล์เสร็จ | `make-exam`, `make-practical`, `critique-thesis` และงานใดก็ตามที่ส่งไฟล์ Office ภาษาไทย |
-
-และอีกหนึ่งโฟลเดอร์เป็น **primitive** — มีลำดับขั้นของตัวเอง แต่ถูกเรียกจาก*กลาง*ขั้นของ checklist ตัวอื่น
-ทำงานจนจบแล้วคืนการควบคุมให้ขั้นนั้น ไม่มีขั้นสำรวจหรือขั้นตรวจปิดท้ายของตัวเอง
-
-| primitive | ทำอะไร | ใครเรียก |
-|---|---|---|
-| [`grill-point/`](skills/grill-point/) | หยุดซักผู้ใช้ทีละรอบจนเข้าใจตรงกันก่อนเขียนเอกสารต้นทาง แล้วบันทึกการตัดสินใจที่ใช้ต่อได้เป็น decision record และเก็บหน้าตาของรอบคำถาม | grill point เต็มรูปแบบ: `adopt-pool`, `design-course`, `make-exam`, `make-practical`, `analyze-results`, `audit-brain` · หน้าตาของรอบคำถาม: ทุก checklist |
-
-เริ่มจากศูนย์ให้พิมพ์เรียก `init-brain` ก่อน — มันสร้าง `AGENTS.md`, index, templates และสคริปต์ตรวจ
-ซึ่งเป็น "สิ่งที่ skill ตัวอื่นไปอ่านตอนรัน"
-
-### skill ตัวใหม่จะอยู่กลุ่มไหน
-
-ตัดสินที่ **สิ่งที่ skill เปลี่ยนแปลงเมื่อทำงานเสร็จ ไม่ใช่หัวข้อของงาน** — หัวข้อเป็นความรู้สึก แต่ผลลัพธ์ชี้ได้ด้วยนิ้ว
-
-1. ผลลัพธ์คือ **เนื้อหาในคลังความรู้** → *งานกับคลังความรู้*
-2. ผลลัพธ์คือ **เอกสารที่คนอื่นเอาไปเรียนหรือใช้ประเมิน** → *งานสอนและวัดผล*
-3. เข้าได้ทั้งสองข้อ → ตัดสินด้วยคำถาม "ถ้าลบผลลัพธ์นั้นทิ้ง **ใคร** เดือดร้อน"
-4. เข้าไม่ได้เลยสักข้อ → นั่นคือสัญญาณของ **กลุ่มใหม่** ไม่ใช่สัญญาณว่าจัดผิด
-
-โฟลเดอร์ยังแบนราบอยู่ใต้ [`skills/`](skills/) โดยตั้งใจ — เหตุผลอยู่ใน
-[`docs/adr/0003`](docs/adr/0003-group-by-output-defer-the-folders.md)
-
-## วิธีใช้
-
-**Claude Code (ปลั๊กอิน)** — ติดตั้งทั้งชุด และอัปเดตได้ในคำสั่งเดียว
+**Claude Code (plugin).** Installs the whole set and updates it with one command:
 
 ```
 /plugin marketplace add seraght/claude-skills
 /plugin install knowledge-keeper@seraght
 ```
 
-**agent ตัวอื่น หรืออยากได้ทีละตัว** — คัดลอกโฟลเดอร์ที่ต้องการจาก `skills/` ไปไว้ที่
-`<โปรเจกต์>/.claude/skills/<ชื่อ>/` (หรือที่ที่ agent ของคุณอ่าน skill) แล้วใช้ได้เลย ไม่ต้องแก้ path
+**Another agent, or one skill at a time.** Copy the folder you want from [`skills/`](skills/) to
+`<project>/.claude/skills/<name>/` (or wherever your agent reads skills). Copy every folder listed
+beside it in [What travels together](#what-travels-together) too. No paths need editing.
 
-ทุก checklist ต้องพาตัวที่มันอ่านไปด้วย —
-`init-brain` กับ `audit-brain` ต้องไปพร้อม `brain-anatomy` และ `grill-point` (องค์ประกอบที่ 12 ใช้รูปแบบ decision record ของมัน)
-`make-exam` กับ `make-practical` ต้องไปพร้อม `assessment-layout`, `item-defects`, `learning-outcomes`, `grill-point` และ `thai-office-files`
-`critique-mcq` ต้องไปพร้อม `assessment-layout`, `item-defects` และ `grill-point`
-`critique-thesis` และ `critique-ec` ต้องไปพร้อม `grill-point` และ `thai-office-files`
-`adopt-pool` ต้องไปพร้อม `assessment-layout`, `item-defects`, `learning-outcomes` และ `grill-point`
-`analyze-results` ต้องไปพร้อม `assessment-layout`, `item-defects`, `learning-outcomes` และ `grill-point`
-`design-course` ต้องไปพร้อม `learning-outcomes` และ `grill-point`
-ส่วน `digest`, `new-subject` และ `update-portfolio` ต้องไปพร้อม `grill-point` — ถ้าไม่พาไปก็ยังรันได้
-แต่รอบคำถามจะไม่มีหน้าตาที่กำหนดไว้ ([ADR 0019](docs/adr/0019-every-stop-takes-its-shape-from-one-place.md))
+## First run
 
-ถ้าโปรเจกต์ปลายทางยังไม่มีไฟล์กติกา (`AGENTS.md` / `CLAUDE.md`) หรือยังไม่มีโครงสร้างคลัง
-skill จะถามหาข้อมูลที่จำเป็นระหว่างทาง —
-ถ้าไม่อยากตอบซ้ำทุกครั้ง ให้เรียก `init-brain` สักครั้งเพื่อวางกติกาไว้ให้ตัวอื่นอ่าน
+1. If your project has no knowledge base yet, run `init-brain` once. In Claude Code, type:
 
-## แพทเทิร์นที่ใช้ (สำคัญกว่าตัวไฟล์เอง)
+   ```
+   /knowledge-keeper:init-brain
+   ```
 
-ทุก skill ในนี้ตามแพทเทิร์นเดียวกัน:
+   It interviews you, then writes `AGENTS.md`, indexes, templates and
+   a check script, the files every other skill reads when it runs.
+2. Already have one? Ask for a health check (*"health-check my vault"*); `audit-brain` scores it and
+   fixes only what you decide.
+3. After that, ask in plain words, in English or Thai. The agent picks the skill from its
+   description; the request column below shows a typical phrasing.
 
-1. **Runtime discovery แทน hard-code** — ขั้นแรกของทุก skill คืออ่าน **ไฟล์กติกาของ agent**
-   (`AGENTS.md` หรือ `CLAUDE.md`) และโครงสร้างจริงของโปรเจกต์ปลายทางก่อนตัดสินใจอะไรทั้งสิ้น **กติกาของโปรเจกต์ override ค่า default ของ skill เสมอ**
-   คลุมเครือเมื่อไหร่ให้ถามผู้ใช้ ไม่ใช่เดา — จึงย้ายไปวางที่ไหนก็ใช้ได้โดยไม่ต้องแก้ไฟล์
-   ขั้นนี้เขียนซ้ำเหมือนกันทุกตัวอักษรในทุก skill โดยตั้งใจ เพื่อให้คัดลอกโฟลเดอร์เดียวก็ยังรันได้
-   ([ADR 0005](docs/adr/0005-duplication-buys-portability.md))
-2. **skill = checklist เรียงลำดับ ไม่ใช่ที่เก็บกติกา** — และเป็น checklist ที่รันจบในตัว
-   เรียก skill อื่นได้เฉพาะเมื่อสิ่งที่เรียกเป็น **reference ล้วน** (เช่น `brain-anatomy`) หรือเป็น **primitive**
-   (เช่น `grill-point`) ซึ่งไม่มีขั้นสำรวจและขั้นตรวจของตัวเอง ทำจบแล้วคืนการควบคุม — reference ชี้ไปหารูปแบบ
-   ที่อยู่ใน primitive ได้เช่นกัน — แต่ไม่ใช่ checklist อีกตัว
-   ที่จะพา checklist มาพันกัน ([ADR 0006](docs/adr/0006-how-a-skill-is-reached-and-when-it-is-split.md),
-   [ADR 0016](docs/adr/0016-agreement-is-not-understanding.md))
-3. **จบด้วยขั้นตรวจแบบมีเงื่อนไข** — โปรเจกต์มีสคริปต์ตรวจก็รัน ไม่มีก็ตรวจตาม checklist ที่ skill ระบุไว้
-   ไม่ปล่อยให้ "รู้สึกว่าเสร็จ" เป็นเกณฑ์จบงาน
-4. **ภาษาอังกฤษเป็น default** ในเนื้อหา skill ส่วน trigger ภาษาไทยเก็บไว้ใน `description`
-   เพื่อให้ agent เรียก skill ถูกตัวเมื่อผู้ใช้พิมพ์ไทย — และ trigger เขียนเป็นภาษาธรรมชาติล้วน
-   ไม่อ้างชื่อคำสั่ง `/xxx` เพราะ agent บางตัวไม่มีระบบคำสั่งแบบนั้น
-   `description` ยาวได้ราว 30 คำ เพราะมันถูกโหลดทุกเทิร์นไม่ว่าจะได้ใช้หรือไม่
-   หน้าที่ของมันคือทำให้ agent *เรียกถูกตัว* ไม่ใช่เล่าว่า skill ทำอะไรบ้าง — เรื่องนั้น body เล่าอยู่แล้ว
-5. **สองชั้นของการเรียก** — skill ที่ผู้ใช้พิมพ์ไทยแล้วต้องยิงถูกตัวเป็น model-invoked
-   ส่วน skill ที่ *สร้าง* ของทั้งโครง หรือผู้ใช้รู้อยู่แล้วว่าจะเรียกเมื่อไร เป็น user-invoked (พิมพ์ชื่อเอง)
-   ไม่ต้องจ่ายค่า `description` ที่ค้างอยู่ในบริบททุกเทิร์น ([ADR 0006](docs/adr/0006-how-a-skill-is-reached-and-when-it-is-split.md))
-6. **Progressive disclosure** — ความรู้อ้างอิงที่ไม่ใช่ทุกครั้งต้องใช้ แยกเป็นไฟล์ข้างเคียงแล้วชี้จาก SKILL.md
-   (`make-exam/ASSESSMENT-REFERENCE.md`, `critique-mcq/MCQ-CRITIQUE-REFERENCE.md`, และ `brain-anatomy/` ที่ถูกดันออกไปเป็น skill เต็มตัว) — ตัว checklist หลักจะได้ไม่บวม
-7. **เครื่องมือภายนอกคือตัวเร่ง ไม่ใช่เงื่อนไขจำเป็น** — ทุกขั้นระบุ *เป้าหมาย* แล้วให้ทางที่ agent ทำได้
-   ด้วยความสามารถติดตัวเป็นค่าตั้งต้น มี tool ในเครื่องค่อยใช้เพื่อความเร็ว คนที่ไม่ได้สาย IT
-   จึงเริ่มใช้ได้โดยไม่ต้องติดตั้งอะไรก่อน ([ADR 0002](docs/adr/0002-external-tools-are-accelerators-not-prerequisites.md))
-8. **Shape is shared, process is copied** — *process* คือสิ่งที่ skill ตัวนั้นทำตามลำดับของมันเอง
-   คัดลอกใส่ทุกไฟล์และถือให้เหมือนกันเป๊ะ ส่วน *shape* คือโครงสร้างของ artifact ที่หลาย skill
-   อ่านและเขียนร่วมกัน อยู่บ้านเดียวในรูป reference skill แล้วเรียกด้วยชื่อ
-   จังหวะสร้างบ้านคือ **ตอนมี skill ตัวที่สอง** ที่ต้องรู้ shape เดียวกัน
-   ([ADR 0007](docs/adr/0007-shape-is-shared-process-is-copied.md))
-   — หน้าตาของจุดที่หยุดถามผู้ใช้ก็เป็น shape และบ้านของมันเป็น primitive ได้ด้วย: รอบคำถามอยู่ใน `grill-point` ตารางอนุมัติอยู่ใน `assessment-layout`
-   และทุก checklist ชี้ไปหาด้วยประโยคเดียวกัน หน้าตาที่ skill ไม่ให้ไว้คือหน้าตาที่ agent คิดใหม่เองทุกครั้ง
-   ([ADR 0019](docs/adr/0019-every-stop-takes-its-shape-from-one-place.md))
-9. **ขั้นตรวจต้องทิ้งหลักฐานไว้** — ขั้นที่สั่งให้ "ดู" หรือ "ถามตัวเอง" แล้วไม่มีอะไรตกออกมา
-   จะแยกไม่ออกระหว่างรอบที่ทำจริงกับรอบที่ข้าม ทุกขั้นตรวจจึงต้องนับเป็นตัวเลข เขียนตารางลงไฟล์
-   และรายงานจำนวนของทุกกลุ่มรวมกลุ่มที่ไม่เจออะไรเลย ([ADR 0008](docs/adr/0008-a-check-that-leaves-no-evidence-did-not-run.md))
-   — และเกณฑ์ตัวเลขของขั้นตรวจต้องมาจาก skill เอง เกณฑ์ที่ skill ไม่ให้ไว้คือเกณฑ์ที่ agent จะตั้งเองแบบหลวม ๆ
-   ([ADR 0018](docs/adr/0018-a-threshold-the-skill-does-not-give-is-one-the-agent-invents.md))
-   — checklist สายยาว (`make-exam`, `make-practical`, `design-course`, `adopt-pool`, `critique-mcq`) จบใน session เดียวไม่ได้เสมอไป
-   ทุกจุด 🛑 จึงเขียน handoff ที่ตั้งชื่อตาม skill (`HANDOFF-<skill>.md`) ไว้ในชุดงาน และขั้นแรกรับงานต่อจากมัน แทนการพึ่งให้ผู้ใช้สังเกตเองว่า context ใกล้เต็ม
-   ([ADR 0020](docs/adr/0020-a-run-that-outlasts-a-session-leaves-a-handoff.md), [ADR 0022](docs/adr/0022-a-contributed-pool-is-adopted-then-critiqued.md))
-10. **กฎที่ตรวจไม่ได้คือกฎที่จะเพี้ยน** — `python _scripts/check.py` คือขั้นตรวจของเรปโปนี้เอง
-   ทุกกฎในนั้นมีอยู่เพราะของจริงเคยเพี้ยนมาแล้วหนึ่งครั้ง ADR ฉบับใหม่ที่บังคับอะไรกับไฟล์ skill
-   ควรเพิ่มกฎลงไปด้วย
-   — ทุก PR เข้า `main` รันมันใน GitHub Actions (job ชื่อ `check.py` ใน `.github/workflows/check.yml`)
-   และ `main` รับงานผ่าน PR ที่ check นี้ผ่านเท่านั้น แอดมินก็เช่นกัน เปลี่ยนชื่อ job ต้องเปลี่ยนชื่อใน branch protection ด้วย
-11. **จริงกับทุกคน หรือจริงแค่ที่นี่** — เกณฑ์ตัดสินว่าความรู้ก้อนหนึ่งควรติดไปกับ skill หรือควรอยู่ในคลัง
-   *จริงกับทุกคน* (สูตร เกณฑ์ตัวเลข ตารางวินิจฉัย) ติดไปกับ skill เพราะเครื่องที่ไม่มีคลังก็ต้องได้มันไปด้วย
-   *จริงแค่ที่นี่* (สเกลของสถาบัน ฟอร์มที่ต้องส่ง PLO ของหลักสูตร) อยู่ในคลัง เพราะมันผิดทันทีที่ย้ายที่
-   เกณฑ์นี้ไม่ใช่ "ค้นไว้แล้วหรือยัง" — ของที่ค้นไว้แล้วอาจเป็นความรู้สากลที่ค้างอยู่ผิดที่
-   ([ADR 0013](docs/adr/0013-true-everywhere-or-true-here.md))
-12. **ตกลงไม่เท่ากับเข้าใจ** — ทุก checklist แสดงแผนให้ผู้ใช้เห็นหลังขั้นสำรวจ แล้วรอให้เริ่ม
-   ขั้นที่เขียนเอกสารซึ่งงานอื่นสร้างต่อ หรือที่ต้องใช้ข้อเท็จจริงที่มีแต่ผู้ใช้รู้ เป็น **grill point**:
-   หยุดซักทีละรอบจนเข้าใจตรงกัน *แม้ทุกการตรวจจะผ่าน* เพราะการตัดสินใจเป็นของผู้ใช้ —
-   ต่างจาก gate ที่หยุดเมื่อไม่ผ่าน และต่างจากการรออนุมัติ ซึ่งใช้เมื่อสิ่งที่วางให้ดูประเมินได้ด้วยตัวมันเอง
-   คำตอบที่อยู่นานกว่าเอกสารฉบับนั้นถูกเก็บเป็น decision record ในคลัง
-   ([ADR 0016](docs/adr/0016-agreement-is-not-understanding.md), [ADR 0017](docs/adr/0017-the-vault-keeps-its-reasons.md))
+You can skip step 1. A skill that finds no rules file asks for what it needs along the way; you just
+answer the same questions on every run.
 
-## ที่มา
+## What a run looks like
 
-สกัดครั้งแรกจากคลังความรู้ส่วนตัวเมื่อ 2026-08-12 ตอนนั้นยังเป็น "ตัวอย่าง pattern ที่ต้องแก้ path เองก่อนใช้"
-ต่อมาเขียนใหม่ทั้งหมดให้พกพาได้จริง ([ADR 0001](docs/adr/0001-generalize-skills-for-portability.md))
-แล้วจึงตัดกรอบ "second brain" ออกจากนิยาม เพราะของจริงในคลังกว้างกว่านั้น
-([ADR 0003](docs/adr/0003-group-by-output-defer-the-folders.md))
+- **Discovery first.** The skill reads your project's `AGENTS.md` or `CLAUDE.md` and its folders.
+  Your project's rules override the skill's defaults.
+- **A plan, then a wait.** It shows the plan and waits for you to start it.
+- **Grill points.** Where a step writes something other work builds on, it stops and asks you round
+  by round until the decision is yours and understood, and records the answers that outlive the run.
+- **Long runs resume.** At every 🛑 stop a long checklist writes `HANDOFF-<skill>.md` into its
+  folder; start a new session and ask to resume.
+- **A check with evidence.** It ends with a verification step that leaves counts and tables, not a
+  feeling of being done.
 
-ศัพท์ที่ทุก skill ใช้ร่วมกันอยู่ใน [`CONTEXT.md`](CONTEXT.md)
+## Skills
+
+### Vault work
+
+The output is *content in the vault*: structure, digests, indexes, roll-ups.
+
+| Skill | What it does | Ask for it with |
+|---|---|---|
+| [`init-brain`](skills/init-brain/) | Creates a new vault: interviews you on what differs between vaults, then scaffolds all twelve components. | Type `/knowledge-keeper:init-brain` (by name only) |
+| [`audit-brain`](skills/audit-brain/) | Scores an existing vault against the twelve components, asks you about each gap, fixes only what you decide. Also the way to update a vault after updating the skills. | "health-check my vault", "I updated the skills" |
+| [`digest`](skills/digest/) | Imports a raw document from staging: reads it, passes privacy and copyright gates, writes a digest, registers it. | "import this document" |
+| [`new-subject`](skills/new-subject/) | Opens a new subject: skeleton, digest of the defining document, overview, index row. | "open a new subject" |
+| [`update-portfolio`](skills/update-portfolio/) | Syncs a roll-up document against its sources, topic by topic, and logs the decision. | Type `/knowledge-keeper:update-portfolio` (by name only) |
+
+### Teaching and assessment
+
+The output is *a document other people learn from or are assessed with*.
+
+| Skill | What it does | Ask for it with |
+|---|---|---|
+| [`design-course`](skills/design-course/) | Designs a course backwards: checks what the programme needs, writes the CLOs, decides how each is assessed, then plans the teaching. | "design a course", "write the CLOs" |
+| [`make-exam`](skills/make-exam/) | Builds a written exam in an order that cannot be swapped: outcomes, blueprint, item ideas you choose from, items, measured defects, answer key, rubric, then critique in a fresh context. | "build a midterm exam" |
+| [`make-practical`](skills/make-practical/) | Builds a practical exam: alignment matrix, tasks and conditions, checklist or rating scale, pass standard, marker's manual. | "build a practical exam" |
+| [`adopt-pool`](skills/adopt-pool/) | Adopts items another teacher wrote: keeps the original untouched, builds the blueprint first, places items, fills gaps, brings wording to house style without changing what is measured. | "adopt these items from another teacher" |
+| [`critique-mcq`](skills/critique-mcq/) | Critiques multiple-choice items before use: measures the options, reports per item and per paper with a revised version, waits for approval. Also takes an outside reviewer's comments. | "critique these exam items" |
+| [`critique-thesis`](skills/critique-thesis/) | Critiques a thesis or proposal before its exam, or its revision after: page by page, numbers recomputed, citations checked, delivered as Word. | "critique this thesis" |
+| [`critique-ec`](skills/critique-ec/) | Reviews a research protocol as an ethics-committee (EC/IRB) reviewer: risk and review type first, every finding labelled by severity, delivered as Word. | "review this protocol for the EC" |
+| [`analyze-results`](skills/analyze-results/) | Analyses a paper after it was sat: privacy gate, difficulty, discrimination, distractors, reliability, read against group size, then the item bank. | "analyse the exam results" |
+
+### Reference skills and the primitive
+
+These have no steps a user starts. The checklists above reach them by name, so each piece of
+knowledge lives in one place.
+
+| Skill | Kind | Holds | Read by |
+|---|---|---|---|
+| [`brain-anatomy`](skills/brain-anatomy/) | reference | The twelve components of a vault | `init-brain`, `audit-brain` |
+| [`assessment-layout`](skills/assessment-layout/) | reference | Where exam sets live, file numbering, blueprint and approval-table shapes | `make-exam`, `make-practical`, `critique-mcq`, `adopt-pool`, `analyze-results`, `init-brain` |
+| [`item-defects`](skills/item-defects/) | reference | Item defects by item format, each with its fix | `make-exam`, `make-practical`, `critique-mcq`, `analyze-results`, `adopt-pool` |
+| [`learning-outcomes`](skills/learning-outcomes/) | reference | What makes an outcome assessable; two-way alignment checks | `design-course`, `make-exam`, `make-practical`, `adopt-pool`, `assessment-layout`, `grill-point` |
+| [`thai-office-files`](skills/thai-office-files/) | reference | What a Thai Word, PowerPoint or Excel file needs, and the rendered check | `make-exam`, `make-practical`, `critique-thesis`, `critique-ec`, `assessment-layout`, any Thai Office file |
+| [`grill-point`](skills/grill-point/) | primitive | The question-round format and the decision record | every checklist |
+
+## What travels together
+
+When you copy folders instead of installing the plugin, copy each skill with every folder in its row.
+
+| Skill | Copy with it | Without them |
+|---|---|---|
+| `init-brain` | `brain-anatomy`, `grill-point`; `assessment-layout` if the vault will hold exams | does not run |
+| `audit-brain` | `brain-anatomy`, `grill-point` | does not run |
+| `design-course` | `learning-outcomes`, `grill-point` | does not run |
+| `make-exam`, `make-practical` | `assessment-layout`, `item-defects`, `learning-outcomes`, `grill-point`, `thai-office-files` | does not run |
+| `adopt-pool`, `analyze-results` | `assessment-layout`, `item-defects`, `learning-outcomes`, `grill-point` | does not run |
+| `critique-mcq` | `assessment-layout`, `item-defects`, `grill-point` | does not run |
+| `critique-thesis`, `critique-ec` | `grill-point`, `thai-office-files` | does not run |
+| `digest`, `new-subject`, `update-portfolio` | `grill-point` | runs, but question rounds lose their set format ([ADR 0019](docs/adr/0019-every-stop-takes-its-shape-from-one-place.md)) |
+
+## For AI agents
+
+If you are an agent asked to install or use these skills:
+
+1. Install with the two plugin commands under [Install](#install). Without a plugin system, copy each
+   requested skill folder together with every folder in its row of
+   [What travels together](#what-travels-together). Do not edit paths inside the folders.
+2. This README is for people. It is not a rules file, and no skill treats it as one. At run time each
+   skill reads the host project's `AGENTS.md` or `CLAUDE.md` and asks the user for anything missing
+   ([ADR 0005](docs/adr/0005-duplication-buys-portability.md)).
+3. Model-invoked skills are matched on the `description` in each `SKILL.md`, which carries Thai
+   trigger phrases. `init-brain` and `update-portfolio` run only when the user types their names.
+4. Shared vocabulary (vault, host project, grill point, and the rest) is defined in
+   [`CONTEXT.md`](CONTEXT.md), currently in Thai.
+
+## For contributors
+
+- [`docs/design-principles.md`](docs/design-principles.md): the patterns every skill follows, and
+  which group a new skill belongs to
+- [`docs/adr/`](docs/adr/): why each decision was made
+- [`CONTEXT.md`](CONTEXT.md): the glossary
+- [Issues](https://github.com/Seraght/claude-skills/issues): bugs and proposals
+
+This repo's checks; every PR into `main` must pass them:
+
+```
+python _scripts/check.py
+```
+
+This README and [`README.th.md`](README.th.md) change together in one PR. English is canonical
+([ADR 0031](docs/adr/0031-the-manual-is-english-first-and-its-thai-twin-is-checked.md)).
