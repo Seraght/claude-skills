@@ -2,6 +2,8 @@
 
 > Amended in part by [ADR 0030](0030-a-resumed-run-re-checks-the-outcomes-it-builds-on.md): `adopt-pool` step 3 writes the outcome check table into the blueprint and a resumed run re-runs it, and the items file carries the outcome, level, and cell the user approved at step 5.
 
+> Amended in part by [ADR 0032](0032-the-rendered-check-looks-cheapest-first.md): the rendered check runs in a sub-agent from about the fourth render–look–fix pass, not from the first; the first three run in the building run, in the cheap order the ADR sets.
+
 A course's 2569 final was written by the instructor who taught it, not by the vault's owner: fifty multiple-choice items, no slides, to be cut to forty-five and brought to the vault's standard. Two sessions worked on it.
 
 The first was asked to "assess it against our criteria in order to import it". No skill fired: the request did not read as `critique-mcq`'s "hands over a paper to check", and "import" is the word `digest` answers to. The run improvised an exam set — research, blueprint, items, paper — and decided for itself which outcome each item served, the inference `critique-mcq` step 2 tells a critique to report as missing rather than make. It stopped at 628K tokens of context when the user said it was full, and wrote its handoff into the session's scratch folder, where no later session would look.

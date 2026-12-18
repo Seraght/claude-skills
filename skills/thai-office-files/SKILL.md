@@ -17,7 +17,45 @@ What Thai text needs from an Office file, and the check that decides when such a
 
 Some breaks are inside a word by their characters alone: a line that ends on a leading vowel (`เ แ โ ใ ไ`) or on `ั`, and a next line that starts with a following vowel, a tone mark, or `ๆ`. Every other break is read — `สื่|อสาร` and `เด็|ดขาด` pass the character test and are still split.
 
-**Where the agent can start a sub-agent with a fresh context, the render and the reading run there, with this skill loaded.** It writes the page images and the evidence table beside the file and reports the breaks inside a word, each with its page. The run that built the file opens the evidence table before it accepts the report: a table short of step 2's count is a check that did not run, whatever the report says. Page images read in the building run would stay in its context for every turn after.
+**Look at the pages in this order, cheapest first.** A page image read in the building run stays in its context for every later turn, so the cost is the images read, paid again on each turn after each pass: a deck rebuilt twenty times and read back page by page cost over a hundred million tokens, and the same loop sent to sub-agents cost under half that. One sheet in place of an image per page keeps the first passes cheap; once the loop repeats, a sub-agent takes the images out of the building run's context. A **pass** is one render whose images are read. Rerunning the script checks, or rendering again only to rerun them, is not a pass: no image is read.
+
+1. **Script checks first**, on the exported PDF and the file, with no page opened as an image. The format's file lists them (PPTX.md does; DOCX.md and XLSX.md list none, so for those there is nothing to run here and the first look is the contact sheet). Fix what they report and render again before looking at any page.
+2. **One contact sheet per 8 to 12 pages**, about 1600 px wide, not one image per page; a taller sheet is shrunk on its way in until the pages are unreadable. It answers whether the layout holds: overflow, a blank or crowded page, a wrong font, a misplaced element. `pdf` is the exported PDF, `out` a path stem, and `cols` and `rows` are 3 and 4 for slides, 4 and 2 for portrait pages:
+
+   ```python
+   import fitz                                  # PyMuPDF
+   from PIL import Image, ImageDraw
+
+   cols, rows, width = 3, 4, 1600
+   doc = fitz.open(pdf)
+   if doc.page_count == 0:
+       raise SystemExit("the PDF has no pages: the render did not run")
+   cell = width // cols
+   tiles = []
+   for n, page in enumerate(doc, 1):
+       z = cell / page.rect.width
+       pix = page.get_pixmap(matrix=fitz.Matrix(z, z))
+       tile = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+       ImageDraw.Draw(tile).text((6, 4), str(n), fill="red")
+       tiles.append(tile)
+   per = cols * rows
+   for s in range(0, len(tiles), per):
+       chunk = tiles[s:s + per]
+       h = max(t.height for t in chunk)
+       sheet = Image.new("RGB", (width, -(-len(chunk) // cols) * h), "white")
+       for i, t in enumerate(chunk):
+           sheet.paste(t, (i % cols * cell, i // cols * h))
+       sheet.save(f"{out}-{s // per + 1}.png")
+   ```
+
+   Fill the evidence table of the line-break check above from the PDF's text, not from images: for each wrapped line, the last few characters and the next line's first few, read from consecutive lines of one block in `page.get_text("dict")`. A break that looks wrong, and any break beside `ำ`, is judged on the page itself, at full resolution or on a crop of the line; at the sheet's size `สื่|อสาร` cannot be told from `สื่อ|สาร`. `line` is that line's entry in `get_text("dict")`, and its `bbox` gives the crop:
+
+   ```python
+   rect = (fitz.Rect(line["bbox"]) + (-30, -12, 30, 12)) & page.rect
+   page.get_pixmap(matrix=fitz.Matrix(3, 3), clip=rect).save(f"{out}-crop.png")
+   ```
+
+3. **From about the fourth pass, a sub-agent with a fresh context does the looking, where the agent can start one**; where it cannot, the building run goes on in the order above. The sub-agent is given this skill and a checklist: the format's script checks, the contact-sheet questions of step 2, and the evidence table. It writes the contact sheets, any full-resolution crops of suspect breaks, and the evidence table beside the file, and reports pass or fail per checklist item, each failure with its page. Each item's report carries its evidence: the measurement list for the script checks, the contact-sheet path for the look items, the evidence table for the breaks. The run that built the file opens the evidence table before it accepts a report: a table short of the line-break check's count is a check that did not run, whatever the report says. The first three passes run in the building run.
 
 **Extracted text can misreport `ำ`.** PyMuPDF, reading a PDF that Word exported, gives `ค าชี้แจง` for `คำชี้แจง`. That space is the extractor's, not the page's: judge a suspect break from the page image.
 
@@ -38,5 +76,5 @@ Thai distributed shows the Word failure most visibly: the paragraph's first line
 | File | Applies to |
 |---|---|
 | [DOCX.md](./DOCX.md) | Word documents — the line-breaking rule, and how to render |
-| [PPTX.md](./PPTX.md) | PowerPoint presentations — how to render; no rules yet |
+| [PPTX.md](./PPTX.md) | PowerPoint presentations — how to render, script checks; no rules yet |
 | [XLSX.md](./XLSX.md) | Excel workbooks — how to render; no rules yet |
