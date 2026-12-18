@@ -17,7 +17,34 @@ What Thai text needs from an Office file, and the check that decides when such a
 
 Some breaks are inside a word by their characters alone: a line that ends on a leading vowel (`เ แ โ ใ ไ`) or on `ั`, and a next line that starts with a following vowel, a tone mark, or `ๆ`. Every other break is read — `สื่|อสาร` and `เด็|ดขาด` pass the character test and are still split.
 
-**Where the agent can start a sub-agent with a fresh context, the render and the reading run there, with this skill loaded.** It writes the page images and the evidence table beside the file and reports the breaks inside a word, each with its page. The run that built the file opens the evidence table before it accepts the report: a table short of step 2's count is a check that did not run, whatever the report says. Page images read in the building run would stay in its context for every turn after.
+**Look at the pages in this order, cheapest first.** A deck rebuilt twenty times and read back page by page each time cost over a hundred million tokens; the same loop sent to sub-agents cost under half that.
+
+1. **Script checks first**, on the exported PDF and the file, with no page opened as an image. Where the format's file lists script checks, those are the ones; where it lists none, the checks are the overflow, font and stray-English questions applied to what the file holds. Fix what they report and render again before looking at any page.
+2. **One contact sheet of all pages**, about 1600 px wide, not one image per page. It answers whether the layout holds: overflow, a blank or crowded page, a wrong font, a misplaced element. Build it from the PDF, with `cols` 3 for slides and 4 for portrait pages:
+
+   ```python
+   import fitz
+   from PIL import Image, ImageDraw
+   cols, width = 3, 1600
+   doc = fitz.open(pdf)
+   cell = width // cols
+   tiles = []
+   for n, page in enumerate(doc, 1):
+       z = cell / page.rect.width
+       pix = page.get_pixmap(matrix=fitz.Matrix(z, z))
+       tile = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+       ImageDraw.Draw(tile).text((6, 4), str(n), fill="red")
+       tiles.append(tile)
+   h = max(t.height for t in tiles)
+   sheet = Image.new("RGB", (width, -(-len(tiles) // cols) * h), "white")
+   for i, t in enumerate(tiles):
+       sheet.paste(t, (i % cols * cell, i // cols * h))
+   sheet.save(out)
+   ```
+
+3. **A suspect break is judged on that one page, at full resolution, or on a crop of it** — not by reopening every page. At 1600 px a contact sheet is too coarse to show whether `สื่|อสาร` is split. Write step 2's evidence table from the line ends the PDF's text gives, and open an image only for a break that looks wrong: `page.get_pixmap(matrix=fitz.Matrix(2, 2), clip=rect)` renders the crop.
+
+**From about the fourth render–look–fix pass, the looking moves to a sub-agent with a fresh context, where the agent can start one**, with this skill loaded and a checklist: the format's script checks, the contact-sheet questions above, and step 2's evidence table. It writes the page images and the evidence table beside the file and reports pass or fail per checklist item, each failure with its page. The first three passes run in the building run, in the order above. The run that built the file opens the evidence table before it accepts a report: a table short of step 2's count is a check that did not run, whatever the report says. Page images read in the building run would stay in its context for every turn after.
 
 **Extracted text can misreport `ำ`.** PyMuPDF, reading a PDF that Word exported, gives `ค าชี้แจง` for `คำชี้แจง`. That space is the extractor's, not the page's: judge a suspect break from the page image.
 
@@ -38,5 +65,5 @@ Thai distributed shows the Word failure most visibly: the paragraph's first line
 | File | Applies to |
 |---|---|
 | [DOCX.md](./DOCX.md) | Word documents — the line-breaking rule, and how to render |
-| [PPTX.md](./PPTX.md) | PowerPoint presentations — how to render; no rules yet |
+| [PPTX.md](./PPTX.md) | PowerPoint presentations — how to render, script checks; no rules yet |
 | [XLSX.md](./XLSX.md) | Excel workbooks — how to render; no rules yet |

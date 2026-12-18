@@ -16,6 +16,14 @@ finally { $p.Quit() }
 
 The arguments open it read-only and without a window; `32` is PDF.
 
+## Script checks
+
+These are the first look of the rendered check, run before any page is opened as an image. They are measurements to take, not rules: none has been run against a Thai deck here, so no threshold is set.
+
+- **Text overflow.** Read each shape's box from python-pptx (`left`, `top`, `width`, `height`, in EMU; 12700 EMU is one point) and each text line's box from the PDF (`page.get_text("dict")`, in points). A line whose box ends below its shape's bottom, or outside the page, overflows. Also list each shape whose body properties carry `normAutofit`, since PowerPoint shrinks that text when it renders and the file keeps no record of the size it chose.
+- **Font.** Collect the font names the PDF carries (`page.get_fonts()`, or the `font` of each span in `get_text("dict")`) and compare them with the font the deck was built in. A name that is not the Thai font means PowerPoint replaced it.
+- **An English term left on a Thai slide.** Extract each slide's text and list every Latin-letter word, with its slide, against the terms the deck means to keep in English. Anything else is a translation left undone. Compare words only: extracted Thai text misreports `ำ`.
+
 ## Untested
 
 - Thai problems have been met in Office files other than Word before, with no record of which format or what they were.
