@@ -1,6 +1,6 @@
 # A Thai file is checked on the page
 
-> Amended in part by [ADR 0032](0032-the-rendered-check-looks-cheapest-first.md): the rendered check looks in an order, script checks, then one contact sheet, then one full-resolution page or crop for a suspect break, so fewer page images are opened. What finishes a file is as here.
+> Amended in part by [ADR 0032](0032-the-rendered-check-looks-cheapest-first.md): the rendered check looks in an order, script checks, then one contact sheet, with one full-resolution page or crop opened only for a suspect break, so fewer page images are opened; the evidence table is filled from the PDF's text, and only a break that looks wrong, or beside `ำ`, is judged on the page. What finishes a file is as here.
 
 The 2569 final of a mathematics course was built into a Word file by a script the run wrote for itself. Under Thai distributed alignment the instructions came out with their first lines stretched letter by letter. The run traced it to a missing complex-script flag, added `<w:cs/>` to every run, saw the lines now reach the margin, and moved the paper to left alignment. The fix held, but not for the reason given: the script already wrote `compatibilityMode` 15 into its settings, and the flag only works alongside that. A second script carrying the same "lesson" without the setting fails again. And the check it used — lines reaching the margin — passes a broken page too, because Word's forced breaks inside a word reach the margin as well.
 
