@@ -1,312 +1,312 @@
 # claude-skills
 
-ไฟล์นี้เป็น **glossary** ของศัพท์ที่ทุก skill ใน `claude-skills` ใช้ร่วมกัน — ไม่ใช่ spec
-และไม่ใช่ที่เก็บรายละเอียดการทำงาน (ดู [`docs/design-principles.md`](docs/design-principles.md) สำหรับแพทเทิร์น
-และ [`docs/adr/`](docs/adr/) สำหรับเหตุผลของการตัดสินใจ)
+This file is the **glossary** of the terms every skill in `claude-skills` shares. It is not a spec,
+and it is not where operating detail lives (see [`docs/design-principles.md`](docs/design-principles.md) for the patterns
+and [`docs/adr/`](docs/adr/) for the reasons behind decisions).
 
-> **คำว่า "คลัง" ในทุกเอกสารของ repo นี้ หมายถึง Vault เท่านั้น** — คือสิ่งที่ skill เข้าไปทำงานด้วย
-> ตัว repo นี้เรียกด้วยชื่อจริงว่า `claude-skills` (หรือ "ปลั๊กอิน" เมื่อพูดถึงรูปแบบที่แจกจ่าย)
-> ส่วนของหนึ่งชิ้นในนี้เรียกว่า "skill" เฉย ๆ ตามชื่อไฟล์ `SKILL.md`
+> **The Thai word "คลัง" in any document of this repo means Vault and nothing else** — the thing a skill goes into to work.
+> The repo itself is called by its real name, `claude-skills` (or "plugin" when it means the distributed form).
+> A single part of it is just called a "skill", after the file name `SKILL.md`.
 
 ## Language
 
-### สิ่งที่ skill ทำงานด้วย
+### What a skill works with
 
 **Vault**:
-คลังความรู้หนึ่งก้อนที่ skill เข้าไปทำงานด้วย — มีกติกาของตัวเองและมีขอบเขตชัดเจน
-_Avoid_: repo, โปรเจกต์, second brain (คำหลังหมายถึงแนวคิด ไม่ใช่ก้อนไฟล์ก้อนหนึ่ง)
+One body of knowledge that a skill goes into to work — with its own rules and a clear boundary.
+_Avoid_: repo, โปรเจกต์, second brain (the latter names a concept, not one body of files)
 
 **Host project**:
-โปรเจกต์ปลายทางที่ skill ถูกนำไปวาง — คำนี้ใช้เมื่อต้องการเน้นว่า "ไม่ใช่คลังที่ skill เกิดมา"
+The project a skill has been placed into. Use the term when you need to stress that it is "not the vault the skill came from".
 _Avoid_: target repo, โปรเจกต์ผู้ใช้
 
 **Constitution**:
-ไฟล์กติกาที่ agent ต้องอ่านก่อนลงมือ — เป็นแหล่งความจริงของ vault นั้น ชื่อมาตรฐานที่ `init-brain` สร้างคือ
-`AGENTS.md` (ชื่อกลางที่ agent หลายค่ายอ่าน) โดยมี `CLAUDE.md` บรรทัดเดียววางข้างกันเพื่อชี้มาหา
-ส่วน vault ที่มีอยู่ก่อนแล้วและใช้ `CLAUDE.md` อย่างเดียว ถือว่าครบแล้ว
-**README ไม่นับเป็น constitution** — มันเขียนให้คนอ่าน ไม่ใช่กติกาที่ agent ผูกพัน ไม่มีไฟล์กติกาก็ถามผู้ใช้
+The rules file an agent must read before acting, and the source of truth for that vault. The standard name `init-brain` creates is
+`AGENTS.md` (the neutral name that agents from several vendors read), with a one-line `CLAUDE.md` beside it pointing to it.
+A vault that already existed and uses `CLAUDE.md` alone counts as complete.
+**A README does not count as a constitution** — it is written for people, not as rules an agent is bound by. With no rules file, ask the user.
 _Avoid_: config, กติกาต้นทาง, rules file
 
 **Staging**:
-โฟลเดอร์พักของที่รับเข้ามาแล้วแต่ยังไม่ได้จัดเก็บ (ปกติ `temp/`) — แยก "รับเข้า" ออกจาก "ตัดสินใจว่าเก็บที่ไหน"
+A holding folder for things that have been received but not yet filed (usually `temp/`). It separates "received" from "decided where to keep it".
 _Avoid_: inbox, temp folder, ที่พักไฟล์
 
 **Digest**:
-สรุปที่เขียนขึ้นจากเอกสารต้นฉบับ และเป็นสิ่งที่คลังเก็บไว้จริง — ต้นฉบับอาจถูกเก็บหรือไม่ก็ได้
+A summary written from a source document, and the thing the vault actually keeps. The source may or may not be kept.
 _Avoid_: summary, ย่อความ, บทคัดย่อ
 
 **Roll-up document**:
-เอกสารเดี่ยวที่สรุปสถานะซึ่งอยู่กระจายในที่อื่น — เก่าทันทีที่ต้นทางเปลี่ยน คุณค่าของมันคือคนอ่านเชื่อได้โดยไม่ต้องเปิดต้นทาง
+A single document that summarises state scattered elsewhere. It goes stale the moment a source changes. Its value is that a reader can trust it without opening the sources.
 _Avoid_: dashboard, สรุปรวม, ไฟล์ภาพรวม
 
 **Gap marker**:
-สัญลักษณ์ใน index หรือในเอกสาร ที่แยก "มีแล้ว" ออกจาก "ตั้งใจจะมีแต่ยังไม่เขียน/ยังไม่มีใครตัดสิน" — ทำให้คลังเป็นรายการงาน ไม่ใช่แค่ที่เก็บ
+A symbol in an index or a document that separates "exists" from "intended but not yet written, or not yet decided by anyone". It makes the vault a work list, not only a store.
 _Avoid_: TODO, สถานะ, placeholder
 
 **Unchecked mark** (ป้ายยังไม่ตรวจ):
-ป้ายบนข้อความที่เขียนแล้ว แต่ยังไม่ได้ตรวจกับแหล่งต้นทางที่ข้อความนั้นอ้าง — ต่างจาก gap marker ที่บอกว่ายังไม่ได้เขียน
-ป้ายนี้เป็นของคลัง (ชื่อป้ายแต่ละคลังตั้งเอง) และป้ายที่ค้างไว้ต้องบอกแหล่งที่ลองแล้วกับสิ่งที่ทำให้ตรวจไม่ได้ ไม่ใช่แค่บอกว่ายังไม่ตรวจ
-_Avoid_: ต้องยืนยัน (ชื่อป้ายของคลังหนึ่ง), unconfirmed, TBD
+A mark on text that has been written but not yet checked against the source it cites. Unlike a gap marker, which says the text is not yet written.
+The mark belongs to the vault (each vault names its own), and a mark left standing must say which sources were tried and what made the check impossible, not only that it is unchecked.
+_Avoid_: ต้องยืนยัน (one vault's name for the mark), unconfirmed, TBD
 
 **Decision record** (บันทึกการตัดสินใจ):
-ไฟล์หนึ่งต่อการตัดสินใจหนึ่งเรื่องที่ผู้ใช้ตัดสินระหว่างการซัก — เก็บคำถาม สิ่งที่เลือก เหตุผล
-และทางที่ไม่เลือกพร้อมราคาของมัน มีสองขอบเขต: *ระดับคลัง* ผูกทุกรายวิชา *ระดับรายวิชา* ผูกวิชาเดียว
-ตัดสินด้วยคำถาม "ถ้าลบวิชานี้ทิ้ง การตัดสินใจนี้ยังผูกวิชาอื่นอยู่ไหม" — ต่างจาก ADR ของ repo นี้
-ตรงที่ ADR บันทึกว่าทำไม *skill* เป็นแบบนี้ ส่วน decision record บันทึกว่าทำไม *งานในคลัง* เป็นแบบนี้
-_Avoid_: ADR (เมื่อหมายถึงของในคลัง), บันทึกการประชุม, log
+One file per decision that the user made during a grill. It holds the question, what was chosen, the reason,
+and the options not chosen with their cost. It has two scopes: *vault-level* binds every course, *course-level* binds one course.
+Decide by asking "if this course were deleted, would this decision still bind another course?". It differs from this repo's ADRs
+in that an ADR records why a *skill* is the way it is, while a decision record records why the *work in the vault* is the way it is.
+_Avoid_: ADR (when it means one in a vault), บันทึกการประชุม, log
 
 **Item**:
-คำถามหนึ่งข้อในฐานะ*ของที่นำกลับมาใช้ซ้ำได้* ไม่ผูกกับฉบับสอบใดฉบับหนึ่ง — ภาษาไทยใช้ว่า "ข้อสอบ"
+One question as a *reusable thing*, not tied to any one paper. In Thai the word is "ข้อสอบ".
 _Avoid_: คำถาม, ข้อ, question
 
 **Item version**:
-ถ้อยคำและลำดับตัวเลือกชุดหนึ่งของข้อสอบหนึ่งข้อ — **สถิติหลังสอบเกาะกับสิ่งนี้ ไม่ใช่กับตัว Item**
-เพราะค่าที่วัดได้เป็นค่าของข้อความที่ผู้สอบตอบจริง ค่าที่ยกข้ามการแก้ไขมาจึงแย่กว่าไม่มีค่า
-**version แรกเกิดเมื่อข้อนั้นถูกใช้สอบครั้งแรก** — ก่อนหน้านั้นไม่มีสถิติให้เกาะ ข้อสอบจึงแก้ในที่เดิม
-ไม่มีประวัติ และไม่ต่อฉบับแก้ไว้ท้ายไฟล์
+One set of wording and option order for one item. **Post-exam statistics attach to this, not to the Item**,
+because a measured value is a value of the text the examinees actually answered, and a value carried across an edit is worse than none.
+**The first version is born when the item is first used in an exam.** Before that there are no statistics to attach to,
+so an item is edited in place, with no history, and no revised copy is appended at the end of the file.
 _Avoid_: ฉบับแก้, revision, draft
 
 **Stimulus** (ข้อมูลนำ):
-ของที่แนบมาบนกระดาษให้ผู้สอบทำงานด้วย — ตาราง, โค้ด, log, ผัง, แบบฟอร์ม — **ไม่ใช่เรื่องเล่า**
-เพราะเรื่องเล่าเพิ่มภาระการอ่านโดยไม่วัดอะไรเพิ่ม ข้อมูลนำอยู่นานกว่าข้อสอบทุกฉบับที่ใช้มัน
-และเป็นส่วนหนึ่งของ item version ของทุกข้อที่ตอบจากมัน — แก้ข้อมูลนำหลังใช้สอบ = version ใหม่ทั้งชุด
+Material attached to the paper for the examinee to work with — a table, code, a log, a diagram, a form — **not a narrative**,
+because a narrative adds reading load without measuring anything more. A stimulus outlives every paper that uses it,
+and is part of the item version of every item answered from it: editing a stimulus after it has been used = a new version of the whole set.
 _Avoid_: testlet, สถานการณ์ร่วม, โจทย์สถานการณ์
 
 **Stimulus set**:
-ข้อมูลนำหนึ่งชิ้นกับข้อสอบทุกข้อที่ตอบจากมัน (อย่างน้อยสองข้อ) — ข้อมูลนำปรากฏครั้งเดียว
-แต่ละข้อถามคนละมุมโดยไม่เล่าซ้ำ และ**ตอบได้จากข้อมูลนำอย่างเดียว** ไม่ใช่จากคำตอบของข้ออื่นในชุด
-— "อิสระ" หมายถึงคำตอบไม่พึ่งกัน ไม่ได้หมายถึงทุกข้อต้องเล่าบริบทเอง
-_Avoid_: ชุดข้อสอบ (ชนกับ Paper), testlet, context-dependent item set
+One stimulus together with every item answered from it (at least two). The stimulus appears once;
+each item asks from a different angle without retelling it, and **can be answered from the stimulus alone**, not from the answer to another item in the set.
+"Independent" means the answers do not depend on each other, not that every item must narrate its own context.
+_Avoid_: ชุดข้อสอบ (clashes with Paper), testlet, context-dependent item set
 
 **Item sketch** (ร่างแนวคิดข้อสอบ):
-หนึ่งบรรทัดต่อข้อสอบหนึ่งข้อที่ตั้งใจจะเขียน — ช่องใน blueprint, คำถามฉบับร่าง, คำตอบที่ถูก*ในรูปแนวคิด*,
-เหตุที่เรื่องนี้ควรถาม, และคาบที่สอน — ผู้ใช้เลือกเก็บ/ตัด/เปลี่ยน*ก่อน*มีตัวเลือกข้อใดถูกเขียน
-คำตอบเป็นแนวคิดไม่ใช่ข้อความตัวเลือก เพราะตัวเลือกถูกที่เขียนก่อนตัวลวงจะยาวและละเอียดกว่าจนเดาได้
+One line per item that is meant to be written: the blueprint cell, the draft question, the correct answer *as a concept*,
+why this deserves asking, and the teaching hours it was taught in. The user keeps, cuts or changes it *before* any option is written.
+The answer is a concept, not option text, because a correct option written before the distractors comes out longer and more detailed, and so can be guessed.
 _Avoid_: ร่างข้อสอบ, draft item, outline
 
 **Style budget** (งบรูปแบบ):
-สิ่งที่ข้อสอบแต่ละข้อถูกเขียนให้อยู่ภายใน อ่านจากข้อสอบที่ผู้ใช้*เคยใช้สอบจริง*ของวิชานั้น
-(หรือวิชาที่ใกล้ที่สุด) ไม่ใช่จากความชอบของ agent — *กฎ* เป็นของคลัง (ตัวเลือกไม่มีคำอธิบาย,
-ข้อมูลนำเป็นของจริงไม่ใช่เรื่องเล่า, สัดส่วนข้อที่อยู่ในชุดข้อมูลนำ) ส่วน*ความยาว*คำถามและตัวเลือกเป็นของรายวิชา
-เพราะต่างกันตามเนื้อหาจริง
+What each item is written to stay within, read from the papers the user *has actually set* for that subject
+(or the nearest one), not from the agent's preferences. The *rules* belong to the vault (options carry no explanations,
+stimuli are real material and not narrative, the share of items that sit in stimulus sets); the *lengths* of question and options belong to the course,
+because they differ with the real content.
 _Avoid_: style guide, รูปแบบข้อสอบ, template
 
 **Paper**:
-รายการ item version ที่ถูกนำไปสอบจริงครั้งหนึ่ง — เป็นเหตุการณ์ที่เกิดครั้งเดียวจบ ต่างจาก *exam set*
-ซึ่งเป็นโฟลเดอร์ที่เก็บเอกสารทั้งหมดของการสอบครั้งนั้น และต่างจากคลังข้อสอบซึ่งอยู่ยาวกว่าทุกฉบับ
+The list of item versions that was actually sat, once. It is a one-off event. It differs from an *exam set*,
+the folder holding all the documents of that sitting, and from the item bank, which outlives every paper.
 _Avoid_: ชุดข้อสอบ, แบบทดสอบ, test
 
 **Blueprint**:
-ตารางที่ตรึงสัดส่วนของฉบับสอบไว้*ก่อน*เลือกหรือเขียนข้อสอบข้อแรก — แต่ละช่องผูกกับผลลัพธ์การเรียนรู้หนึ่งข้อ
-และบอกทั้งจำนวนข้อ คะแนน และ**ชนิดข้อสอบ** เพราะชนิดที่ปล่อยไว้ตัดสินตอนลงมือเขียน
-จะถูกตัดสินด้วยความง่ายในการเขียนเสมอ รูปร่างเต็มอยู่ใน `assessment-layout`
-**ถึงข้อสอบจะมีอยู่ก่อนแล้ว blueprint ก็ยังสร้างจากน้ำหนักของผลลัพธ์การเรียนรู้ ไม่ใช่จากข้อสอบ** —
-ตารางที่ทำย้อนจากข้อสอบที่มีอยู่จะรับรองสัดส่วนของข้อสอบชุดนั้นแทนที่จะตรวจมัน
-ช่องที่ไม่มีข้อสอบลงคือส่วนที่ขาด
+A table that fixes a paper's proportions *before* the first item is chosen or written. Each cell is tied to one learning outcome
+and gives the item count, the marks, and the **item format**, because a format left to be decided at writing time
+will always be decided by how easy it is to write. Its full shape is in `assessment-layout`.
+**Even when items already exist, the blueprint is still built from the weights of the learning outcomes, not from the items** —
+a table made backwards from existing items certifies that set's proportions instead of checking them.
+A cell with no items in it is the part that is missing.
 _Avoid_: ตารางวิเคราะห์ข้อสอบ, ผังข้อสอบ, table of specifications, coverage map
 
 **Contributed pool** (ข้อสอบที่ได้รับมา):
-ชุดข้อสอบที่คนนอกคลังเขียนแล้วส่งมาให้ใช้ — ยังไม่ผ่านเกณฑ์ของคลัง และยังไม่ถูกเลือกลงฉบับสอบ
-ข้อที่มาจากชุดนี้ไม่มีผลตรวจก่อนหน้าที่ใช้ได้ ไม่ว่าจะถูกปรับถ้อยคำหรือไม่ จนกว่าจะผ่านการวิพากษ์บนฉบับที่ประกอบแล้ว
-ต่างจาก *paper* ซึ่งเป็นเหตุการณ์ที่สอบไปแล้ว และต่างจากคลังข้อสอบ (bank) ซึ่งเป็นของคลังเองและอยู่ยาวกว่าทุกฉบับ
+A set of items written by someone outside the vault and sent over for use. It has not yet met the vault's criteria and has not yet been chosen into a paper.
+An item from this set carries no usable earlier check, whether or not its wording was adjusted, until it has passed critique on the assembled paper.
+It differs from a *paper*, which is a sitting that has already happened, and from the item bank, which belongs to the vault and outlives every paper.
 _Avoid_: source paper, ข้อสอบต้นทาง, ข้อสอบอาจารย์ภายนอก
 
 **Self-containment**:
-คุณสมบัติที่ข้อสอบตอบได้ด้วยสิ่งที่อยู่บนกระดาษเท่านั้น — ข้อที่อ้าง "จากที่เรียน" หรือ "ตามที่อาจารย์สอน"
-วัดการเข้าเรียน ไม่ได้วัดผลลัพธ์การเรียนรู้ **ต่างจาก Stimulus set** ซึ่งเป็นรูปแบบที่ถูกต้อง
-เพราะมันแนบบริบทมาบนหน้ากระดาษด้วย
+The property that an item can be answered from what is on the paper alone. An item that cites phrases such as "จากที่เรียน" ("from what was taught")
+or "ตามที่อาจารย์สอน" ("as the teacher taught") measures attendance, not the learning outcome. **Unlike a Stimulus set**, which is a legitimate format
+because it attaches its context to the page.
 _Avoid_: context-dependent, ข้อสอบอิสระ, ข้อสอบครบในตัว
 
 **Item defect**:
-ข้อบกพร่องหนึ่งอย่างของข้อสอบ ที่มี*ชื่อ* มี*วิธีวัด* และมี*วิธีแก้* — สิ่งที่ไม่มีทั้งสามอย่างคือความรู้สึก
-ไม่ใช่ข้อบกพร่อง และรายงานไม่ได้ ทั้งชุดอยู่ใน `item-defects` แยกไฟล์ตามชนิดข้อสอบ
+One flaw of an item that has a *name*, a *way to measure it* and a *fix*. Something with none of the three is a feeling,
+not a defect, and cannot be reported. The whole set is in `item-defects`, one file per item format.
 _Avoid_: ข้อผิดพลาด, flaw, จุดอ่อน
 
 **Learning outcome (CLO / PLO)**:
-ข้อความที่ประกาศว่าผู้เรียนต้อง*ทำ*อะไรได้เมื่อจบ — ระดับรายวิชาเรียก CLO ระดับหลักสูตรเรียก PLO
-เป็น**ข้อมูลเข้าที่ต้องถูกตรวจ ไม่ใช่สิ่งที่รับมาแล้วเชื่อ** เพราะทุกอย่างที่สร้างทับลงไปพังตามมันหมด
+A statement of what the learner must be able to *do* at the end. At course level it is called a CLO, at programme level a PLO.
+It is an **input that must be checked, not something to be accepted and believed**, because everything built on top of it fails with it.
 _Avoid_: วัตถุประสงค์, objective, เป้าหมายการเรียนรู้
 
 **Alignment**:
-คุณสมบัติที่ผลลัพธ์การเรียนรู้ การสอน และการวัด ใช้คำกริยาตัวเดียวกันที่ระดับเดียวกัน
-ตรวจสองทิศ — *ขึ้น* คือ CLO ทุกข้อรับใช้ PLO และ PLO ที่วิชารับผิดชอบถูกแตะครบ
-*ขวาง* คือ CLO ทุกข้อมีชั่วโมงสอน มีวิธีวัดที่เรียกคำกริยานั้นออกมาได้ และมีคะแนน
+The property that learning outcomes, teaching and assessment use the same verb at the same level.
+Checked in two directions: *up* means every CLO serves a PLO and every PLO the course is responsible for is touched;
+*across* means every CLO has teaching hours, has an assessment method that can elicit that verb, and has marks.
 _Avoid_: สอดคล้อง, mapping, ความเชื่อมโยง
 
 **Assessed action** (การกระทำที่ถูกประเมิน):
-สิ่งที่ผู้เรียนทำในผลลัพธ์การเรียนรู้ข้อหนึ่งแล้ว**มีเกณฑ์หรือคะแนนของมันเอง** — ผลลัพธ์หนึ่งข้อมีได้หนึ่งอย่าง
-ตัดสินด้วย *deletion test*: ลบวลีออกแล้วแถว rubric หรือคะแนนต้องหายตามไปด้วย แปลว่าเป็นการกระทำที่ถูกประเมิน
-ถ้าเปลี่ยนแค่โจทย์ (สิ่งที่ให้ ช่องทาง ข้อจำกัด) แปลว่าเป็น**เงื่อนไข**
-_Avoid_: กริยาหลัก, compound verb (เมื่อหมายถึงนับตามรูปคำ)
+Something the learner does in a learning outcome that **has its own criterion or marks** — one outcome may have one.
+Decided by the *deletion test*: delete the phrase, and if a rubric row or marks must go with it, it is an assessed action.
+If only the task setup changes (what is supplied, the channel, the constraints), it is a **condition**.
+_Avoid_: กริยาหลัก, compound verb (when it means counting by word form)
 
 **Intentional exception** (ข้อยกเว้นโดยตั้งใจ):
-ผลลัพธ์การเรียนรู้ที่คงกริยาสูงกว่าระดับที่ curriculum map มอบให้โดยรู้ตัว — ผ่านได้เฉพาะเมื่อมีบันทึก
-หลักฐานว่าสอนและวัดถึงระดับนั้นจริง ต้นทุน ทางกลับ และผู้ยืนยันกับวันที่ ไม่มีบันทึกคือผลลัพธ์ที่เกินจริง
-_Avoid_: ผ่านแบบมีเงื่อนไข, ข้อยกเว้น (ลอย ๆ)
+A learning outcome that knowingly keeps a verb higher than the level the curriculum map assigns. It passes only with a record of
+evidence that it is taught and assessed to that level, its cost, the lower verb it would fall back to, and who confirmed it and when.
+With no record it is an inflated outcome.
+_Avoid_: ผ่านแบบมีเงื่อนไข, ข้อยกเว้น (on its own)
 
 **Backward design**:
-ลำดับที่ออกแบบจากผลลัพธ์ → วิธีวัด → ตารางสอน แทนที่จะไล่จากหัวข้อที่จะสอน —
-เพราะสิ่งที่ตัดสินทีหลังจะถูกตัดสินด้วยความสะดวก ไม่ใช่ด้วยสิ่งที่ประกาศไว้
+A design sequence that runs from outcomes to assessment methods to the teaching schedule, instead of working from the topics to be taught —
+because what is decided later gets decided by convenience, not by what was announced.
 _Avoid_: ออกแบบย้อนกลับ, UbD, วางแผนจากปลาย
 
 **Task (ภารกิจ)**:
-หน่วยของข้อสอบปฏิบัติ — สิ่งที่ผู้สอบ*ทำ*แล้วถูกให้คะแนนขณะทำ ต่างจาก Item ตรงที่มันแบก
-**เงื่อนไข** (อุปกรณ์ เวลา สิ่งที่อนุญาตให้ใช้ ความปลอดภัย) มาด้วย และเงื่อนไขที่ต่างกัน
-ทำให้ภารกิจเดียวกันวัดคนละอย่าง
+The unit of a practical exam — what the examinee *does* and is scored on while doing it. It differs from an Item in that it carries
+**conditions** (equipment, time, what is allowed, safety), and different conditions make the same task measure different things.
 _Avoid_: สถานี, station, ข้อสอบปฏิบัติ
 
 **Scoring instrument**:
-สิ่งที่ใช้ให้คะแนนภารกิจ — checklist เมื่อขั้นตอนตายตัว, rating scale เมื่อเป็นดุลยพินิจ,
-ใช้ทั้งคู่ได้ในภารกิจเดียว **เลือกทีละภารกิจ ไม่ใช่เลือกทีเดียวทั้งฉบับ**
+What is used to score a task — a checklist when the steps are fixed, a rating scale when judgement is involved,
+and both may be used in one task. **Chosen task by task, not once for the whole paper.**
 _Avoid_: เกณฑ์ให้คะแนน, marking scheme
 
 **Item statistics**:
-ค่าที่คำนวณได้*หลัง*สอบจากคำตอบจริง — ความยาก อำนาจจำแนก การกระจายของตัวลวง ความเชื่อมั่น
-และความคลาดเคลื่อนมาตรฐานของการวัด **เป็นสัญญาณให้กลับไปอ่านข้อสอบ ไม่ใช่คำตัดสิน**
-และเกาะกับ *item version* ไม่ใช่ *Item* เกณฑ์ทั้งหมดพัฒนามาจากกลุ่มผู้สอบหลักร้อย
-ใช้กับชั้นเรียน 30–60 คนต้องรายงานช่วงความคลาดเคลื่อนกำกับเสมอ
+Values computed *after* the exam from the real answers — difficulty, discrimination, the spread of the distractors, reliability,
+and the standard error of measurement. **A signal to go back and read the item, not a verdict**,
+and they attach to the *item version*, not the *Item*. All the thresholds were developed on cohorts in the hundreds;
+used with a class of 30–60, they must always be reported with their margin of error.
 _Avoid_: ผลวิเคราะห์ข้อสอบ, ค่าสถิติ, item analysis
 
 **Pass standard**:
-คะแนนผ่านที่ตั้ง**ก่อน**สอบด้วยวิธีที่ระบุไว้ จากสิ่งที่คนเพิ่งผ่านเกณฑ์ควรทำได้ —
-ตั้งหลังรู้คะแนนแล้วเท่ากับให้คะแนนของรุ่นนั้นเป็นตัวตั้งเกณฑ์ ไม่ใช่สมรรถนะ
+The passing score, set **before** the exam by a stated method, from what someone who has only just met the criterion should be able to do.
+Setting it after the scores are known makes that cohort's scores the basis of the criterion, not competence.
 _Avoid_: เกณฑ์ตัดสิน, cut score, คะแนนขั้นต่ำ
 
-### วิธีที่ skill ถูกออกแบบ
+### How skills are designed
 
 **Runtime discovery**:
-การที่ skill อ่าน constitution และโครงสร้างจริงของ host project ตอนรัน แทนที่จะมีโครงสร้างฝังอยู่ในตัว
+A skill reading the constitution and the real structure of the host project at run time, instead of having a structure built into itself.
 _Avoid_: auto-detect, ตรวจโครงสร้าง
 
 **Skill default**:
-ค่าตั้งต้นที่ skill ใช้เมื่อ host project ไม่ได้กำหนดไว้ — **กติกาของ host project ชนะเสมอเมื่อมีทั้งคู่**
+The starting value a skill uses when the host project has not set one — **the host project's rule always wins when both exist**.
 _Avoid_: fallback, ค่าเริ่มต้น
 
 **Conditional verify**:
-ขั้นตรวจปิดท้ายที่ปรับตามสิ่งที่ host project มี — มีสคริปต์ตรวจก็รัน ไม่มีก็ตรวจตาม checklist ที่ skill ระบุ
+A closing check that adapts to what the host project has — if there is a check script, run it; if not, check against the checklist the skill gives.
 _Avoid_: validation step, ขั้นตรวจสอบ
 
 **Gate**:
-เงื่อนไขที่ต้องผ่านก่อนงานจะเดินต่อได้ และ **หยุดงานเมื่อไม่ผ่าน** — ทั้งด่านก่อนของเข้าคลัง
-(ความเป็นส่วนตัว, ลิขสิทธิ์) และด่านที่ตรวจ*คุณภาพของสิ่งที่รับเข้ามา* เช่นผลลัพธ์การเรียนรู้ที่เขียนผิดรูป
-ซึ่งสร้างข้อสอบทับลงไปแล้วซ่อมทีหลังไม่ได้ — **ต่างจาก Grill point** ที่หยุดแม้ทุกอย่างผ่าน
+A condition that must pass before work may continue, and that **stops the work when it fails**. It covers both the gates before something enters the vault
+(privacy, copyright) and the gates that check the *quality of what was received*, such as a malformed learning outcome —
+an exam built on top of it cannot be repaired afterwards. **Unlike a Grill point**, which stops even when everything passes.
 _Avoid_: check, ด่านตรวจ, filter
 
 **Grill point**:
-ขั้นที่ skill หยุดซักผู้ใช้เป็นรอบ ๆ จนเข้าใจตรงกัน *ก่อน*เขียนเอกสารที่มีงานอื่นสร้างต่อจากมัน
-หรือที่ต้องใช้ข้อเท็จจริงที่มีแต่ผู้ใช้รู้ — หยุด**ทุกครั้ง** แม้งานจะผ่านทุกการตรวจ เพราะการตัดสินใจนั้นเป็นของผู้ใช้
-สิ่งที่มันผลิตคือ*ความเข้าใจ* ไม่ใช่*การอนุมัติ*: ร่างทั้งฉบับที่ยื่นให้คนที่ยังไม่รู้ว่าต้องการอะไร
-จะกลายเป็นคำตอบเอง และคำว่า "ok" ที่ได้กลับมาเป็นคำตัดสิน ไม่ใช่หลักฐานว่าเข้าใจ
-ไม่มีใครตอบ = หยุดที่จุดนั้น ไม่ใช่เดินต่อด้วยคำแนะนำของ agent
-**ต่างจากการรออนุมัติ** ตรงที่อนุมัติใช้เมื่อสิ่งที่วางตรงหน้าประเมินได้ด้วยตัวมันเอง (ข้อสอบที่เขียนใหม่หนึ่งข้อพร้อมตัวเลขที่วัดได้)
-ส่วน grill ใช้เมื่อผู้ใช้ประเมินร่างไม่ได้จนกว่าจะรู้ว่าตัวเองต้องการอะไร
+A step where the skill stops and questions the user round by round until they understand each other, *before* writing a document that other work is built on,
+or that needs facts only the user holds. It stops **every time**, even when the work passes every check, because the decision is the user's.
+What it produces is *understanding*, not *approval*: a whole draft handed to someone who does not yet know what they want
+becomes the answer by itself, and the "ok" that comes back is a verdict, not evidence of understanding.
+If nobody answers, stop at that point; do not carry on with the agent's recommendation.
+**Unlike waiting for approval**: approval is used when what is put in front of the user can be judged on its own (one newly written item with its measured numbers),
+while a grill is used when the user cannot judge a draft until they know what they want.
 _Avoid_: checkpoint, approval, ยืนยัน, อนุมัติ
 
 **Round** (รอบคำถาม):
-คำถามทุกข้อที่พร้อมถามได้แล้ว ส่งให้ผู้ใช้ในครั้งเดียว แต่ละข้อมีคำแนะนำ และเขียนให้ "ใช่" รับคำแนะนำของข้อนั้น
-หน้าตาของมันอยู่ใน `grill-point` ที่เดียว และทุกขั้นที่ถามผู้ใช้มากกว่าหนึ่งเรื่องใช้หน้าตานี้ ไม่ว่าขั้นนั้นจะเป็น grill point หรือไม่
-ยกเว้นการอนุมัติข้อสอบ ซึ่งใช้ Approval table แทน
-**ต่างจาก Approval table** ตรงที่ "ใช่" ในรอบตอบได้ทีละข้อ ไม่ใช่ทั้งรอบ
+All the questions that are ready to ask, sent to the user at once. Each has a recommendation, and is worded so that "yes" accepts that question's recommendation.
+Its shape is in `grill-point` and nowhere else, and every step that asks the user about more than one thing uses this shape, whether or not the step is a grill point —
+except exam approval, which uses the Approval table instead.
+**Unlike the Approval table**, a "yes" in a Round answers one question at a time, not the whole Round.
 _Avoid_: แบบสอบถาม, questionnaire, ชุดคำถาม
 
 **Approval table** (ตารางอนุมัติ):
-ตารางที่วางข้อสอบให้ผู้ใช้อนุมัติ หนึ่งแถวต่อหนึ่งข้อ: สิ่งที่เสนอ ตัวเลขที่วัดได้ และช่องคำตอบ
-ตอบรวมทั้งตารางได้ เพราะทุกแถวมีหลักฐานให้ประเมินในตัว — ต่างจาก **Round** ที่ใช้เมื่อผู้ใช้ยังต้องรู้ก่อนว่าตัวเองต้องการอะไร
-คำถามที่ไม่ได้เกี่ยวกับข้อใดข้อหนึ่งไม่ใช่แถวของตาราง แต่ถามต่อท้ายเป็น Round
+A table that lays out items for the user to approve, one row per item: what is proposed, the measured numbers, and an answer cell.
+It may be answered as a whole, because every row carries its own evidence to judge by — unlike a **Round**, which is used when the user must first learn what they want.
+A question that is not about one particular item is not a row of the table, but is asked after it as a Round.
 _Avoid_: รายการตรวจ, review list
 
 **Handoff** (บันทึกส่งต่องาน):
-บันทึกในชุดงานที่ทำให้ session ใหม่ทำต่อจากจุดหยุดได้โดยไม่ต้องเริ่มใหม่ —
-เก็บเฉพาะสิ่งที่อ่านจากไฟล์อื่นไม่ได้: ขั้นที่จะทำต่อ คำถามที่รอผู้ใช้ สิ่งที่รู้ระหว่างรัน และลำดับไฟล์ที่ต้องอ่านก่อน
-การตัดสินใจที่อยู่ในไฟล์แล้วไม่ถูกคัดลอกมา แต่ชี้ไปยังที่ที่มันอยู่ เพราะสองสำเนาของคำตอบเดียวกันจะเพี้ยนออกจากกัน
-คำตอบที่ตกลงกันใน grill อยู่ใน Grill log แล้ว จึงชี้ไปที่นั่น
-ส่วนการตัดสินใจนอก grill ที่ยังไม่ถูกเขียนลงที่ไหนเลยต้องอยู่ในนี้ ไม่อย่างนั้นจะหายไปกับ session
-ตั้งชื่อตาม skill ที่เขียน (`HANDOFF-<skill>.md`) เพราะชุดงานหนึ่งอาจมีงานค้างของสอง skill พร้อมกัน
-มีชีวิตเฉพาะระหว่างที่งานยังไม่จบ — ต่างจากเช็กลิสต์ปิดท้ายของชุดงาน ที่บันทึกสิ่งที่ยังไม่เกิดหลังงานจบแล้ว
+A note in the work folder that lets a new session carry on from where work stopped without starting over.
+It holds only what cannot be read from other files: the next step, the questions waiting on the user, what was learned during the run, and the order of files to read first.
+A decision that is already in a file is not copied in but pointed to where it lives, because two copies of one answer drift apart.
+Answers agreed in a grill are already in the Grill log, so it points there.
+A decision made outside a grill that has not been written anywhere must be kept here, or it is lost with the session.
+It is named after the skill that writes it (`HANDOFF-<skill>.md`), because one work folder may hold unfinished work of two skills at once.
+It lives only while the work is unfinished — unlike the work folder's closing checklist, which records what has not yet happened once the work is done.
 _Avoid_: สรุปงาน, status, progress, บันทึกความคืบหน้า
 
 **Grill log** (บันทึกการ grill):
-ไฟล์ในชุดงานที่จดทุกคำตอบที่ตกลงกันระหว่าง grill ทันทีที่แต่ละ Round ปิด — รวมคำตอบที่ใช้กับเอกสารชิ้นนี้ชิ้นเดียว
-และสิ่งที่ผู้ใช้ตัดออก ("ไม่เอา X") อย่างชัดเท่ากับสิ่งที่เพิ่ม — เป็นสิ่งที่ร่างทุกฉบับถูกเทียบก่อนถึงมือผู้ใช้
-มีชีวิตเฉพาะใน run เดียว: **ต่างจาก Decision record** ที่อยู่ข้าม run และเขียนเฉพาะคำตอบที่ผูกงานอื่นต่อไป
-ส่วน Handoff ชี้มาที่ไฟล์นี้แทนการคัดลอกคำตอบไปซ้ำ
-มีขั้นเดียวที่เขียนไฟล์นี้นอก grill: ขั้น 3 ของ `make-exam`, `make-practical` และ `adopt-pool` จดการรับทราบผลลัพธ์การเรียนรู้ที่ไม่ผ่าน
-พร้อมถ้อยคำเต็มของผลลัพธ์การเรียนรู้ตอนที่ผู้ใช้รับทราบ เพื่อให้ run ที่กลับมาทำต่อรายงานแทนการถามซ้ำ และถามใหม่เมื่อถ้อยคำเปลี่ยน
-_Avoid_: decision log, บันทึกการตัดสินใจ (ชื่อนั้นเป็นของ Decision record)
+A file in the work folder that records every answer agreed during a grill, as soon as each Round closes — including answers that apply to this one document only,
+and what the user cut ("no X") as clearly as what they added. Every draft is checked against it before it reaches the user.
+It lives only within one run: **unlike a Decision record**, which spans runs and holds only the answers that later work is bound by.
+The Handoff points to this file instead of copying the answers a second time.
+Only one step writes this file outside a grill: step 3 of `make-exam`, `make-practical` and `adopt-pool` records the user's acknowledgement of a failing learning outcome,
+together with the outcome's full wording at the time of acknowledgement, so that a resumed run reports it instead of asking again, and asks anew when the wording has changed.
+_Avoid_: decision log, บันทึกการตัดสินใจ (that name belongs to Decision record)
 
 **Teaching constraint** (ข้อจำกัดการสอน):
-ข้อเท็จจริงที่ตัดสินว่าผู้สอน*สอนและวัด*สิ่งที่ออกแบบได้จริงไหม — อุปกรณ์ ห้อง ความถนัด ผู้ช่วย
-และ**ผู้เรียน** (สาขา พื้นฐาน สิ่งที่คาดหวังได้จริงจากรุ่นนั้น) —
-ซึ่งไม่มีอยู่ในเอกสารหลักสูตรใด จึงต้องถามผู้ใช้ และเมื่อได้คำตอบแล้วเก็บไว้กับวิชาที่มันจำกัด
-เป็น*ข้อเท็จจริง* ไม่ใช่*การตัดสินใจ* จึงไม่ใช่ decision record
+A fact that decides whether the teacher can really *teach and assess* what was designed — equipment, rooms, aptitudes, assistants,
+and **the learners** (their field of study, their background, what can realistically be expected of that cohort) —
+which is in no curriculum document, so the user is asked, and once answered it is kept with the course it constrains.
+It is a *fact*, not a *decision*, so it is not a decision record.
 _Avoid_: ทรัพยากร, บริบทการสอน, resources
 
 **Evidence-producing check**:
-ขั้นตรวจที่ต้องมีของตกออกมาเป็นชิ้น (ตารางตัวเลขที่เขียนลงไฟล์) ไม่ใช่การพิจารณาในหัว —
-เพราะขั้นที่ไม่ทิ้งหลักฐานไว้ ไม่มีทางแยกออกว่ารอบไหนทำจริงรอบไหนข้าม
+A check step that must leave something behind as an object (a table of numbers written to a file), not a deliberation in the head —
+because a step that leaves no evidence cannot be told apart as done in one round and skipped in another.
 _Avoid_: ตรวจสอบ, review step, self-check
 
 **Severity label** (ป้ายระดับ):
-ระดับที่ข้อค้นพบหนึ่งข้อในการตรวจโครงร่างวิจัยได้รับ — Required (ต้องแก้ก่อนรับรอง), Clarification (เอกสารไม่พอให้ตัดสิน),
-Advice (ข้อแนะนำ ไม่ขวางการรับรอง) — ตั้งตามความเสี่ยงของโครงการ ไม่ใช่ตามความละเอียดของผู้ตรวจ: ข้อเดียวกันอาจเป็น Advice
-ในแบบสอบถามความเสี่ยงน้อย และเป็น Required ในงานความเสี่ยงสูง เอกสารที่*ไม่พูดถึง*เรื่องหนึ่งได้ Clarification ไม่ใช่ Required
+The level a finding gets in a review of a research protocol — Required (must be fixed before approval), Clarification (the document is not enough to decide),
+Advice (a recommendation that does not block approval). It is set by the risk of the project, not by the thoroughness of the reviewer: the same finding may be Advice
+in a low-risk questionnaire and Required in high-risk work. A document that is *silent* on a matter gets Clarification, not Required.
 _Avoid_: ความรุนแรง, priority, ระดับความสำคัญ
 
 **Rendered check** (ตรวจจากหน้าที่แสดงผล):
-evidence-producing check ที่อ่านเอกสารในรูปที่คนจะเห็นจริง (หน้าที่โปรแกรมจัดหน้าแล้ว หรือ PDF ที่ export จากโปรแกรมนั้น)
-ไม่ใช่อ่านจากไฟล์ต้นทาง — เพราะการอ่านไฟล์ตรวจได้เฉพาะสาเหตุที่รู้อยู่แล้ว และความผิดอาจมาจากสิ่งที่*ขาดไป* ซึ่งจะมองเห็นได้ก็ต่อเมื่อรู้กฎอยู่ก่อน
-ผลของมันคือสิ่งที่เห็นบนหน้า (เช่น คำท้ายบรรทัด) ไม่ใช่ข้อสรุปว่า "ผ่าน"
+An evidence-producing check that reads the document in the form people will actually see (a page laid out by the program, or a PDF exported from that program),
+not from the source file — because reading the file checks only causes already known, while a fault may come from what is *missing*, which can be seen only when the rule is already known.
+Its result is what is seen on the page (for example, the word at the end of a line), not a conclusion that it "passed".
 _Avoid_: ตรวจไฟล์, ตรวจ XML, preview
 
 **Greenfield / Audit**:
-สองงานคนละแบบบนคลัง — greenfield คือสร้างคลังใหม่จากศูนย์ (`init-brain`),
-audit คือให้คะแนนคลังที่มีอยู่แล้วแล้วเสนอแก้ (`audit-brain`) เคยเป็นสองโหมดใน skill เดียว
-แต่ต้องการวิธีถูกเรียกคนละแบบจึงถูกแยก รูปทรงของ audit (วัด → รายงาน → ผู้ใช้ตัดสิน → แก้เฉพาะที่ตัดสิน)
-ใช้ร่วมกับ `critique-mcq` จึงเป็น *รูปแบบการทำงาน* ไม่ใช่โหมดเฉพาะของ skill ตัวเดียว —
-ต่างกันแค่ขั้นตัดสิน: audit เป็น grill point เพราะการจัดคลังต้องรู้ก่อนว่าตัวเองทำงานแบบไหน
-ส่วน critique เป็นการอนุมัติ เพราะข้อที่เขียนใหม่ประเมินได้ด้วยตัวมันเอง
+Two different jobs on a vault — greenfield is building a new vault from scratch (`init-brain`),
+audit is scoring a vault that already exists and then proposing fixes (`audit-brain`). They were once two modes of one skill,
+but they need to be invoked differently, so they were split. The shape of an audit (measure → report → user decides → fix only what was decided)
+is shared with `critique-mcq`, so it is a *working pattern*, not a mode peculiar to one skill —
+the two differ only in the decision step: audit is a grill point, because organising a vault requires first knowing how its owner works,
+while critique is an approval, because a newly written item can be judged on its own.
 _Avoid_: init/check, สร้าง/ตรวจ
 
 **Shape / Process**:
-เกณฑ์ตัดสินว่าความรู้ก้อนหนึ่งควรซ้ำหรือควรอยู่บ้านเดียว — *process* คือสิ่งที่ skill ตัวนั้น*ทำ*
-ตามลำดับของมันเอง (คัดลอก ถือให้เหมือนเป๊ะ) ส่วน *shape* คือโครงสร้างของ artifact ที่หลาย skill
-อ่านและเขียนร่วมกัน (บ้านเดียว เรียกด้วยชื่อ) — เกณฑ์เต็มอยู่ใน [ADR 0007](docs/adr/0007-shape-is-shared-process-is-copied.md)
+A criterion for deciding whether a piece of knowledge should be duplicated or live in one place — *process* is what a skill *does*,
+in its own order (copied, held identical), while *shape* is the structure of an artifact that several skills
+read and write together (one home, referred to by name). The full criterion is in [ADR 0007](docs/adr/0007-shape-is-shared-process-is-copied.md).
 _Avoid_: shared/local, ของกลาง, โครงสร้าง
 
 **True everywhere / True here**:
-เกณฑ์ตัดสินว่าความรู้ก้อนหนึ่งอยู่ใน skill หรืออยู่ในคลัง — *true everywhere* คือสิ่งที่ใช้ได้กับทุกสถาบัน
-(สูตร เกณฑ์ตัวเลข ตารางวินิจฉัย) จึงต้องติดไปกับ skill เพราะเครื่องที่ไม่มีคลังก็ต้องได้มันไป
-ส่วน *true here* คือสิ่งที่จริงเฉพาะที่นี่ (สเกลของสถาบัน ฟอร์มที่ต้องส่ง) จึงอยู่ในคลัง เพราะมันผิดทันทีที่ย้ายที่
-ต่างจาก **Shape / Process** ตรงที่อันนั้นถามว่า*ซ้ำหรืออยู่บ้านเดียว* อันนี้ถามว่า*เดินทางหรือไม่เดินทาง*
+A criterion for deciding whether a piece of knowledge lives in a skill or in the vault — *true everywhere* applies to every institution
+(formulas, numeric thresholds, diagnostic tables), so it travels with the skill, because a machine with no vault still needs it;
+*true here* is true only in one place (an institution's scale, the forms that must be submitted), so it lives in the vault, because it is wrong the moment it moves.
+Unlike **Shape / Process**, which asks *duplicated or in one place*, this asks *travels or does not travel*.
 _Avoid_: generic/specific, ทั่วไป/เฉพาะ, portable
 
 **Reference skill**:
-skill ที่เนื้อหาเป็นความรู้อ้างอิงล้วน ไม่มีลำดับขั้นของตัวเอง มีไว้ให้ skill อื่นเรียกใช้ร่วมกัน —
-เป็นทางเดียวที่ความรู้ก้อนหนึ่งอยู่ได้ที่เดียวโดยไม่ต้องผูกกับตำแหน่งไฟล์ (`brain-anatomy`)
+A skill whose content is pure reference knowledge, with no sequence of its own, there for other skills to call on in common —
+the only way a piece of knowledge can live in one place without being tied to a file location (`brain-anatomy`).
 _Avoid_: shared skill, ไฟล์กลาง, helper
 
 **Primitive**:
-skill ที่มีลำดับขั้นของตัวเอง แต่ไม่มีขั้นสำรวจ ไม่มีขั้นตรวจปิดท้าย และไม่ผลิต artifact หลักของงาน
-— เขียนได้เฉพาะผลพลอยได้ของหน้าที่มันเอง (สำหรับ `grill-point` คือ Grill log, decision record, คำตอบที่เขียนกลับ และบรรทัดที่บอกว่า grill ได้รันแล้ว)
-ถูกเรียกจาก*กลาง*ขั้นของ checklist ทำงานจนจบแล้วคืนการควบคุมให้ขั้นนั้น
-ต่างจาก **Reference skill** ตรงที่มัน*ทำ* ไม่ใช่แค่*ให้อ่าน* และต่างจาก checklist ตรงที่มันเดินเองไม่ได้
+A skill that has a sequence of its own, but no survey step, no closing check, and does not produce the main artifact of the work
+— it writes only the by-products of its own job (for `grill-point`: the Grill log, decision records, answers written back, and the line saying a grill has run).
+It is called from *the middle* of a checklist's step, runs to completion, and returns control to that step.
+It differs from a **Reference skill** in that it *does* something rather than only being *read*, and from a checklist in that it cannot run on its own.
 _Avoid_: sub-skill, helper, checklist ย่อย
 
 **Progressive disclosure**:
-การย้ายความรู้อ้างอิงที่ไม่ใช่ทุกครั้งต้องใช้ ออกไปเป็นไฟล์ข้างเคียงแล้วชี้จาก `SKILL.md`
+Moving reference knowledge that is not needed every time out into a side file, which `SKILL.md` points to.
 _Avoid_: แยกไฟล์, modularize
 
-### กลุ่มของ skill
+### Groups of skills
 
-**งานกับคลังความรู้**:
-กลุ่มของ skill ที่ผลลัพธ์เมื่อทำงานเสร็จคือ *เนื้อหาในคลัง* — โครงสร้าง, digest, index, roll-up
+**Vault work** (งานกับคลังความรู้):
+The group of skills whose result, once the work is done, is *content in the vault* — structure, digests, the index, roll-ups.
 _Avoid_: กลุ่ม vault, งาน second brain
 
-**งานสอนและวัดผล**:
-กลุ่มของ skill ที่ผลลัพธ์เมื่อทำงานเสร็จคือ *เอกสารที่คนอื่นเอาไปเรียนหรือใช้ประเมิน* — ข้อสอบ, เฉลย, rubric
+**Teaching and assessment** (งานสอนและวัดผล):
+The group of skills whose result, once the work is done, is *a document that others take to learn from or to assess with* — exams, answer keys, rubrics.
 _Avoid_: กลุ่มการศึกษา, งานอาจารย์
 
-**เกณฑ์การจัดกลุ่ม**:
-การตัดสินว่า skill ตัวหนึ่งอยู่กลุ่มไหน โดยดูที่ *สิ่งที่มันเปลี่ยนแปลงเมื่อทำงานเสร็จ* ไม่ใช่หัวข้อของงาน
-— ตัวเกณฑ์เต็มอยู่ใน [`docs/design-principles.md`](docs/design-principles.md) ไฟล์นี้เก็บเฉพาะชื่อกลุ่ม
+**Grouping criterion** (เกณฑ์การจัดกลุ่ม):
+Deciding which group a skill belongs to by *what it changes once the work is done*, not by the topic of the work.
+The full criterion is in [`docs/design-principles.md`](docs/design-principles.md); this file holds only the group names.
 _Avoid_: หมวดหมู่, taxonomy
