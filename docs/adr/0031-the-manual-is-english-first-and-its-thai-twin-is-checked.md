@@ -1,5 +1,7 @@
 # The manual is English first, and its Thai twin is checked
 
+> Amended in part by [ADR 0033](0033-the-glossary-is-english-and-keeps-its-thai-words.md): `CONTEXT.md` is English too, one file with no Thai twin, keeping the Thai words that are its content.
+
 The GitHub landing page was a Thai `README.md` doing two jobs at once. Its first half told a person how to install the skills and what each one does; its second half set out twelve design patterns, nearly every one citing an ADR, for whoever maintains the set. The skills, the ADRs and `check.py` were already English ([ADR 0001](0001-generalize-skills-for-portability.md)). A reader abroad met the one file they could not read first, and a reader of either language who only wanted to install had to get through the maintainers' half to find what travels with what.
 
 We decided three things.
