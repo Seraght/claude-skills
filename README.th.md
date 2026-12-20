@@ -118,7 +118,7 @@
    ([ADR 0005](docs/adr/0005-duplication-buys-portability.md))
 3. skill แบบ model-invoked ถูกจับคู่จาก `description` ใน `SKILL.md` แต่ละตัว ซึ่งมีวลี trigger ภาษาไทยอยู่
    `init-brain` และ `update-portfolio` รันเฉพาะเมื่อผู้ใช้พิมพ์ชื่อเอง
-4. ศัพท์ที่ใช้ร่วมกัน (vault, host project, grill point ฯลฯ) นิยามไว้ใน [`CONTEXT.md`](CONTEXT.md) ซึ่งตอนนี้เป็นภาษาไทย
+4. ศัพท์ที่ใช้ร่วมกัน (vault, host project, grill point ฯลฯ) นิยามไว้ใน [`CONTEXT.md`](CONTEXT.md)
 
 ## สำหรับผู้ร่วมพัฒนา
 

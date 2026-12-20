@@ -123,7 +123,7 @@ If you are an agent asked to install or use these skills:
 3. Model-invoked skills are matched on the `description` in each `SKILL.md`, which carries Thai
    trigger phrases. `init-brain` and `update-portfolio` run only when the user types their names.
 4. Shared vocabulary (vault, host project, grill point, and the rest) is defined in
-   [`CONTEXT.md`](CONTEXT.md), currently in Thai.
+   [`CONTEXT.md`](CONTEXT.md).
 
 ## For contributors
 
