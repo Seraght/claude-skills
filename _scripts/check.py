@@ -390,6 +390,30 @@ for name in sorted(SCRIPT_CARRIERS):
     check(SCRIPT_CLAUSE in io.open(p, encoding='utf-8').read(),
           "%s: carries the script clause" % os.path.relpath(p, ROOT))
 
+# make-exam sends steps 8 to 11 to sub-agents where the host has them (ADR 0034). The clause sits
+# between the script clause and the steps, and the steps it leans on carry their own half: the stop after
+# step 8, the limit on step 9's repairs, what step 12 shows, and what the verify step confirms.
+# Only make-exam carries it: no other checklist has been seen to need it.
+DISPATCH_CLAUSE = "Where the host has sub-agents, steps 8 to 11 run in them, one after another on this session's own model: one sub-agent writes every item of step 8, a second does step 9, a third does steps 10 and 11. One writer for the whole of step 8 keeps the style and the running longest-option share in one pair of hands. Each is told to read this skill and do only its own steps, leaving step 1, the stops, and the handoff to this session, and is given the run's folder and the files to read first: the blueprint, the sketches, the items, the measurement table with what the user changed in the calibration batch, and the grill log where the run has one. A question about one item is written into that item's row of the measurement table as open, and the sub-agent goes on with the rest; a question about a rule the whole paper follows stops it at once, because every item written after it would rest on a guess. This session puts the questions to the user, writes each answer into the file it governs, and sends it back to the same sub-agent, or to a new one where the host cannot continue the first. A sub-agent's report is not the evidence: before the next step starts, this session opens the files and confirms that every item the step owed is there or has an open question in its row, that the measurements match the text, counted again rather than read from the report, and that the grill log check the `grill-point` skill asks for has been made. Where the host has no sub-agents, this session does these steps itself, and the handoff carries the run across sessions."
+DISPATCH_STEPS = [
+    (8, "**Then stop**: tell the user where the items file is, show the counts so far and any open question, and record in the measurement table that the items were shown and what the user changed. This is a look at the items before the whole set is measured, not the selection step 12 asks for, so no item needs an answer; an item the user changes is measured again."),
+    (9, "A repair here changes wording and distractors only: one that would change what the item tests is put to the user first. The user has already seen these items, so the measurement table keeps the text of each repaired item before and after."),
+    (12, "with the before and after text of every item step 9 repaired beside it"),
+    (13, "the measurement table records the items as shown at the end of step 8 and holds no open question"),
+]
+for p in DOCS:
+    rel = os.path.relpath(p, ROOT)
+    text = io.open(p, encoding='utf-8').read()
+    if rel.replace(os.sep, '/') == 'skills/make-exam/SKILL.md':
+        check(SCRIPT_CLAUSE + "\n\n" + DISPATCH_CLAUSE + "\n\n## Steps\n" in text,
+              "%s: dispatch clause sits between the script clause and the steps" % rel)
+        for number, wording in DISPATCH_STEPS:
+            step = re.search(r"^%d\. [^\n]*" % number, text, re.M)
+            check(bool(step) and wording in step.group(0),
+                  "%s: step %d carries its half of the dispatch" % (rel, number))
+    else:
+        check(DISPATCH_CLAUSE not in text, "%s: carries no dispatch clause" % rel)
+
 # digest opens the primary source before it writes an unchecked mark, and its verify step
 # confirms each remaining mark names the source tried (ADR 0024). Checked by name: the
 # pairing above stays green once its trigger is reworded away.
