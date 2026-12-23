@@ -75,7 +75,10 @@ The pattern matters more than any one file.
    (`HANDOFF-<skill>.md`) into the run's folder, and the first step resumes from it, rather than
    relying on the user to notice that context is nearly full
    ([ADR 0020](adr/0020-a-run-that-outlasts-a-session-leaves-a-handoff.md),
-   [ADR 0022](adr/0022-a-contributed-pool-is-adopted-then-critiqued.md)).
+   [ADR 0022](adr/0022-a-contributed-pool-is-adopted-then-critiqued.md)). Where the host has
+   sub-agents, `make-exam` also sends steps 8 to 11 (items, measuring, key, rubric) to them, so their
+   work stays out of the main session's context
+   ([ADR 0034](adr/0034-the-steps-that-need-no-user-run-in-sub-agents.md)).
 10. **A rule that cannot be checked is a rule that will drift.** `python _scripts/check.py` is this
     repo's own verification step. Every rule in it exists because the real thing drifted once. A new
     ADR that constrains the skill files should add a rule there. Every PR into `main` runs it in
