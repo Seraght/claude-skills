@@ -13,7 +13,7 @@ What Thai text needs from an Office file, and the check that decides when such a
 
 1. **Render** the file in the program its reader will open it in, by exporting a PDF from that program. The commands are in each format's file.
 2. **Read the line breaks.** Write down, as an evidence table, the last few characters of a line and the first few of the next, for one wrapped line in every paragraph style and every table that holds Thai text, and at least twenty breaks in all, or every break where the file has fewer — a working figure, not a researched one. Beside each, the reading: *between words* or *inside a word*. A table that holds no breaks did not check anything.
-3. **One break inside a word fails the file.** Trace it to its cause with the format's rules, fix the cause rather than the line, and render again.
+3. **One break inside a word fails the file.** Trace it to its cause with the format's rules, fix the cause rather than the line, and render again. The one exception is a compound that Excel splits in an on-screen working file, under the rule in [XLSX.md](./XLSX.md).
 
 Some breaks are inside a word by their characters alone: a line that ends on a leading vowel (`เ แ โ ใ ไ`) or on `ั`, and a next line that starts with a following vowel, a tone mark, or `ๆ`. Every other break is read — `สื่|อสาร` and `เด็|ดขาด` pass the character test and are still split.
 
@@ -77,4 +77,4 @@ Thai distributed shows the Word failure most visibly: the paragraph's first line
 |---|---|
 | [DOCX.md](./DOCX.md) | Word documents — the line-breaking rule, and how to render |
 | [PPTX.md](./PPTX.md) | PowerPoint presentations — how to render, script checks; no rules yet |
-| [XLSX.md](./XLSX.md) | Excel workbooks — how to render; no rules yet |
+| [XLSX.md](./XLSX.md) | Excel workbooks — the compounds Excel splits, and how to render |
